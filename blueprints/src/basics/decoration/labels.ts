@@ -46,7 +46,7 @@ export function labelsAlongPolyline(
     const outLabels: RvgAnchoredText[] = []
 
     labels.forEach((label, index) => {
-        const text = group.text.label(label.text, true, 0, 0, autoFlip, label.style)
+        const text = group.text.label(label.text, label.style, {flip: autoFlip ? "auto" : false})
         Attach.pointToShapeSegment(text, baseline, index, {distance: options.distance ?? 0})
         outLabels.push(text)
     })
@@ -100,7 +100,7 @@ export function labelsAtRectangles(
 
     labels.forEach((label, index) => {
         const rectangle = rectangles[index]
-        const text = group.text.label(label.text,  true, angle, 0, autoFlip, label.style)
+        const text = group.text.label(label.text, label.style, {angle, flip: autoFlip ? "auto" : false})
         Attach.pointToRectangleEdge(text, rectangle, {
             placement: options.placement,
             anchorPosition: options.position,

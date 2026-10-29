@@ -1,26 +1,34 @@
-# Easing Functions
+# Easing
 
 An easing function decides how an animated value travels from its start to its target.
 
 ## How it works
 
-Each row has a `Real` for the length of its bar. `Attach.rectangleHeightToValue` ties the bar to that value, so the bar redraws whenever it changes. A row's button animates its value with `Animate.real.eased` and that row's easing function:
+Each lane has one dot. `Animate.point.eased` moves it to the other end of the lane in 1600 ms, with that lane's easing function. When the move is done, `onComplete` starts the move back:
 
 ```ts
-Attach.rectangleHeightToValue(bar, barValue);
-// …
-Animate.real.eased(barValue, targetValue, 1000, {easing: ease.fn});
+const go = (to: number) => {
+    if (!div.isConnected) return   // the demo is gone: stop
+    Animate.point.eased(dot, [to, y], duration, {
+        easing,
+        onComplete: () => go(to === laneEnd ? laneStart : laneEnd),
+    })
+}
 ```
 
-Every animation takes 1000 ms, so the rows differ only in how they move, not in when they arrive. The targets come from one shared list, so each click takes the next value from it.
+All moves take the same time, so the dots differ only in how they move, not in when they arrive. `easeIn` starts slowly, `easeOut` ends slowly, `easeInOut` does both; `easeOutBack` overshoots a little.
+
+## Notes
+
+The lanes sit in a layer whose anchor follows `rvg.center`, so they stay in the middle when the frame is resized.
 
 ## API
 
-- `Animate.real.eased`: animates a `Real` to a target value with an easing function
-- `Attach.rectangleHeightToValue`: keeps a rectangle's height equal to a `Real`
-- `Rectangles.alongSegment`: places a rectangle on a segment; here the segments are vertical, so the bars grow to the right
+- `Animate.point.eased`: moves a point to a target in a fixed time
 - `EasingFunctions.easeOutBack`: one of the eight built-in curves shown here
+- `RvgEasedOptions.onComplete`: called when the target is reached
 
 ## See also
 
-- `animations/08-clock`
+- `animations/02-state-machine`
+- `animations/18-pendulum-wave`

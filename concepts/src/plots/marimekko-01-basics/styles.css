@@ -1,0 +1,81 @@
+/* demos-marimekko-basics-<class> */
+
+.demos-marimekko-basics-segment-0 { fill: #4f46e5; stroke: #fff; stroke-width: 2px; }
+.demos-marimekko-basics-segment-1 { fill: #0ea5e9; stroke: #fff; stroke-width: 2px; }
+.demos-marimekko-basics-segment-2 { fill: #f59e0b; stroke: #fff; stroke-width: 2px; }
+
+.demos-marimekko-basics-percent {
+    fill: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-marimekko-basics-market,
+.demos-marimekko-basics-total,
+.demos-marimekko-basics-legend {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-marimekko-basics-market { fill: #1e293b; font-size: 13px; font-weight: 600; text-anchor: middle; }
+.demos-marimekko-basics-total  { fill: #64748b; font-size: 12px; text-anchor: middle; }
+.demos-marimekko-basics-legend { fill: #1e293b; font-size: 13px; text-anchor: start; }
+
+.demos-marimekko-basics-slider-track {
+    stroke: #cbd5e1;
+    stroke-width: 4px;
+    stroke-linecap: round;
+}
+
+.demos-marimekko-basics-slider-handle {
+    fill: #1e293b;
+    stroke: #fff;
+    stroke-width: 2px;
+    r: 9px;
+    cursor: grab;
+}
+
+.demos-marimekko-basics-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-marimekko-basics-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-marimekko-basics-button:hover { fill: #f1f5f9; }
+
+.demos-marimekko-basics-button.demos-marimekko-basics-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-marimekko-basics-button-label {
+    fill: #1e293b;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-marimekko-basics-button-label.demos-marimekko-basics-active { fill: #fff; }

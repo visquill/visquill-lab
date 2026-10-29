@@ -13,7 +13,6 @@ import "./styles.css"
 export function run(div: HTMLDivElement) {
     const rvg = VisQuill.create(div, "demos-reactions-distances-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // Instructions
     canvas.text.labelAt("Drag the handles to see distances update in real-time", { x: 250, y: 30 }, "instructions")
@@ -28,7 +27,7 @@ export function run(div: HTMLDivElement) {
     canvas.visuals.segment("connection-line", pointA, pointB)
 
     const distanceAB = canvas.values.real()
-    const labelAB = canvas.text.label("", false, 0, 0, true, "distance-label")
+    const labelAB = canvas.text.label("", "distance-label", { oriented: false })
 
     Reactive.do([pointA, pointB], () => {
         Points.distanceToPoint(pointA, pointB, distanceAB)
@@ -50,7 +49,7 @@ export function run(div: HTMLDivElement) {
     canvas.visuals.segment("perpendicular-line", pointC, closestOnLine)
 
     const distanceToLine = canvas.values.real()
-    const labelPerp = canvas.text.label("", false, 0, 0, false, "distance-label")
+    const labelPerp = canvas.text.label("", "distance-label", { oriented: false })
     const segment = canvas.shapes.segment(lineStart, lineEnd)
 
     Reactive.do([pointC, lineStart, lineEnd], () => {
@@ -74,7 +73,7 @@ export function run(div: HTMLDivElement) {
     canvas.visuals.segment("circle-line", pointD, closestOnCircle)
 
     const distanceCircleEdge = canvas.values.real()
-    const labelCircle = canvas.text.label("", false, 0, -15, false, "distance-label")
+    const labelCircle = canvas.text.label("", "distance-label", { oriented: false, offset: 15 })
 
     Reactive.do([pointD, circleCenter, circleRadius], () => {
         Circles.circleAt(circleCenter, circleRadius, circle)

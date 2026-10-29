@@ -1,0 +1,33 @@
+/* demos-pack-in-circle-<class> */
+
+.demos-pack-in-circle-area { fill: #f8fafc; stroke: #1e293b; stroke-width: 1.5px; stroke-dasharray: 4 3; }
+
+.demos-pack-in-circle-bubble-0 { fill: #4f46e5; fill-opacity: 0.8; stroke: #fff; stroke-width: 0.5px; }
+.demos-pack-in-circle-bubble-1 { fill: #f59e0b; fill-opacity: 0.85; stroke: #fff; stroke-width: 0.5px; }
+.demos-pack-in-circle-bubble-2 { fill: #0d9488; fill-opacity: 0.8; stroke: #fff; stroke-width: 0.5px; }
+
+.demos-pack-in-circle-handle {
+    fill: #fff;
+    stroke: #1e293b;
+    stroke-width: 2px;
+    r: 8px;
+    cursor: grab;
+}
+
+.demos-pack-in-circle-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-pack-in-circle-scale {
+    fill: #64748b;
+    font-size: 13px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    pointer-events: none;
+    user-select: none;
+}

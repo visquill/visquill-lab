@@ -3,29 +3,24 @@
 // @group Polylines
 
 /**
- * Demonstrates how to find the portion of a polyline that passes through
- * a rectangular region.
+ * Demonstrates how to find the parts of a polyline that run through a
+ * rectangular region.
  *
- * A draggable box defines the window. On every update, the algorithm walks
- * the polyline vertices to find where the path enters and exits the box,
- * computes the exact crossing points at the boundary edges, then converts
- * those points to normalised positions using Polylines.closestPosition.
+ * A draggable box defines the window. Polylines.clipToBox returns every part
+ * of the polyline inside the box as a [from, to] range of ratios along it.
+ * Each range drives Polylines.slice to highlight that part in a contrasting
+ * colour; dots mark where the line enters and leaves the box.
  *
- * The result — a [start, end] range in [0, 1] — drives Polylines.slice to
- * highlight the windowed segment in a contrasting colour.
- *
- * This pattern is the foundation of the focused-route technique used in
- * map visualisations: when the box is the viewport frame and the polyline
- * is a reprojected route, the window range tells you exactly which part
- * of the route is currently visible.
+ * This is the foundation of the focused-route technique used in map
+ * visualisations: when the box is the viewport frame and the polyline is a
+ * reprojected route, the ranges tell you which parts of the route are
+ * currently visible.
  */
 
 import {
-    VisQuill, Reactive, Boxes, Points, Segments, Polylines, Vectors,
-    type Box, type Polyline,
+    VisQuill, Reactive, Boxes, Points, Segments, Polylines,
 } from "@visquill/visquill-gdk";
 import "./styles.css";
-import {segmentBoxIntersection} from "../../utils/geometry";
 
 // ── Layout ────────────────────────────────────────────────────────────────────
 
@@ -37,18 +32,20 @@ const POLYLINE_POINTS: [number, number][] = [
 
 const SMOOTHING = 3;
 
-const WINDOW_TL: [number, number] = [240, 140];
-const WINDOW_BR: [number, number] = [640, 390];
+const WINDOW_TL: [number, number] = [220, 200];
+const WINDOW_BR: [number, number] = [760, 320];
+
+// The line can cross the window many times; one highlight per part.
+const MAX_PARTS = 12;
 
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-polyline-windowing-");
     const canvas = rvg.canvas;
-    canvas.handles.defaultZIndex = 1;
 
     // ── Instructions ──────────────────────────────────────────────────────────
 
     const instructions = canvas.text.label(
-        "Drag the window corners — the highlighted segment updates live",
+        "Drag the window corners — every part inside is highlighted",
         "instructions"
     );
     Reactive.do([rvg.frame], () => {
@@ -59,10 +56,10 @@ export function run(div: HTMLDivElement) {
 
     const polyline = Polylines.smooth(POLYLINE_POINTS, SMOOTHING);
 
-    // Three visual segments: prefix (dimmed), slice (highlighted), suffix (dimmed)
-    const segPrefix = canvas.visuals.polyline("seg-prefix");
-    const segSlice  = canvas.visuals.polyline("seg-slice");
-    const segSuffix = canvas.visuals.polyline("seg-suffix");
+    // The whole line dimmed, the parts inside the window on top of it
+    Polylines.copy(polyline, canvas.visuals.polyline("line"));
+    const parts = Array.from({ length: MAX_PARTS }, () =>
+        canvas.visuals.polyline("part"));
 
     // ── Draggable window ──────────────────────────────────────────────────────
     //
@@ -80,10 +77,8 @@ export function run(div: HTMLDivElement) {
 
     // ── Entry / exit markers ──────────────────────────────────────────────────
 
-    const entryDot = canvas.visuals.point("entry-dot");
-    const exitDot  = canvas.visuals.point("exit-dot");
-    entryDot.visible.value = false;
-    exitDot.visible.value  = false;
+    const entryDots = parts.map(() => canvas.visuals.point("entry-dot"));
+    const exitDots  = parts.map(() => canvas.visuals.point("exit-dot"));
 
     // ── Range label ───────────────────────────────────────────────────────────
 
@@ -95,91 +90,31 @@ export function run(div: HTMLDivElement) {
 
     // ── Reactive windowing ────────────────────────────────────────────────────
     //
-    // Every time the window box or the polyline changes, recompute the window.
+    // Every time the window box changes, clip the polyline again. The ranges
+    // are ascending; a part that touches the box only at one point is left out.
 
-    Reactive.do([windowBox, polyline], () => {
-        const result = windowPolyline(polyline, windowBox);
+    const ranges: [number, number][] = [];
 
-        if (!result) {
-            // No intersection — show the full polyline as dimmed
-            Polylines.slicePrefix(polyline, 0,   segPrefix);
-            Polylines.slice(polyline, 0, 0, segSlice);
-            Polylines.sliceSuffix(polyline, 1,   segSuffix);
-            entryDot.visible.value = false;
-            exitDot.visible.value  = false;
-            rangeLabel.value = "no intersection";
-            return;
-        }
+    Reactive.do([windowBox], () => {
+        Polylines.clipToBox(polyline, windowBox, ranges);
 
-        const { start, end, entryPt, exitPt } = result;
+        parts.forEach((part, i) => {
+            const shown = i < ranges.length;
+            part.visible.value         = shown;
+            entryDots[i].visible.value = shown;
+            exitDots[i].visible.value  = shown;
+            if (!shown) return;
 
-        Polylines.slicePrefix(polyline, start, segPrefix);
-        Polylines.slice(polyline, start, end,  segSlice);
-        Polylines.sliceSuffix(polyline, end,   segSuffix);
-
-        Vectors.copy(entryPt, entryDot);
-        Vectors.copy(exitPt,  exitDot);
-        entryDot.visible.value = true;
-        exitDot.visible.value  = true;
+            const [from, to] = ranges[i];
+            Polylines.slice(polyline, from, to, part);
+            Polylines.pointAt(polyline, from, entryDots[i]);
+            Polylines.pointAt(polyline, to,   exitDots[i]);
+        });
 
         const pct = (v: number) => `${Math.round(v * 100)}%`;
-        rangeLabel.value = `window  ${pct(start)} → ${pct(end)}`
-            + `   (span ${pct(end - start)})`;
+        rangeLabel.value = ranges.length === 0
+            ? "no part inside"
+            : `${ranges.length} part${ranges.length > 1 ? "s" : ""}: `
+              + ranges.map(([from, to]) => `${pct(from)} → ${pct(to)}`).join(", ");
     });
 }
-
-// ── Windowing algorithm ───────────────────────────────────────────────────────
-//
-// Finds where a polyline enters and exits a box, returning normalised [0,1]
-// positions along the polyline for use with Polylines.slice.
-//
-// Strategy:
-//   1. Walk vertices to find the first and last that are inside the box.
-//   2. For each boundary, intersect the crossing segment with the box edges
-//      to find the exact entry / exit point.
-//   3. Convert those points to normalised positions via Polylines.closestPosition.
-
-interface WindowResult {
-    start:   number;
-    end:     number;
-    entryPt: { x: number; y: number };
-    exitPt:  { x: number; y: number };
-}
-
-function windowPolyline(polyline: Polyline, box: Box): WindowResult | null {
-    const verts = polyline.elements;
-    const n     = verts.length;
-
-    // Find the index range of vertices that fall inside the box.
-    let first = -1;
-    let last  = -1;
-
-    for (let i = 0; i < n; i++) {
-        if (Boxes.containsPoint(box, verts[i]).value) {
-            if (first === -1) first = i;
-            last = i;
-        }
-    }
-
-    if (first === -1) return null;
-
-    // Find the exact entry point: intersect the segment just before `first`
-    // with the box edges. Fall back to the first inside vertex if unavailable.
-    const entryPt = first > 0
-        ? (segmentBoxIntersection(verts[first - 1], verts[first], box) ?? verts[first])
-        : verts[first];
-
-    // Find the exact exit point: intersect the segment just after `last`.
-    const exitPt = last < n - 1
-        ? (segmentBoxIntersection(verts[last], verts[last + 1], box) ?? verts[last])
-        : verts[last];
-
-    // Convert screen points → normalised positions along the polyline.
-    const start = Polylines.closestPosition(polyline, entryPt).value;
-    const end   = Polylines.closestPosition(polyline, exitPt).value;
-
-    if (start >= end) return null;
-
-    return { start, end, entryPt, exitPt };
-}
-

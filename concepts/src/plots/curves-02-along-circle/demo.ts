@@ -3,13 +3,13 @@
 // @group Curves
 
 import {
-    VisQuill, Reactive, Boxes, Segments, Points, Circles, Curves,
+    VisQuill, Reactive, Boxes, Segments, Points, Circles, Curves, Vectors,
 } from "@visquill/visquill-gdk"
 import './styles.css'
 
 // ─── Layout ───────────────────────────────────────────────────────────────
-const cx     = 450
-const cy     = 250
+// The chart sits in a layer whose anchor follows the centre of the frame,
+// so its own centre is (0, 0).
 const radius = 150
 
 // Fixed radar-like values — irregular so the shape reads as real data.
@@ -30,7 +30,6 @@ const values    = rawValues.map(v => ({ value: v }))
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-curves-circle-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── Instruction label ─────────────────────────────────────────────
     const instructions = canvas.text.label(
@@ -41,34 +40,35 @@ export function run(div: HTMLDivElement) {
         Points.moveDown(Segments.midPoint(Boxes.topSide(rvg.frame)), 25, instructions)
     })
 
+    // ─── Chart layer, kept at the centre of the frame ─────────────────
+    const chart = canvas.layer()
+    Reactive.do([rvg.frame], () => {
+        Vectors.copy(rvg.center, chart.anchor)
+    })
+
     // ─── Circle baseline ───────────────────────────────────────────────
-    const circleVisual = canvas.visuals.circle("baseline-circle")
-    const circle       = canvas.shapes.circle()
-    Circles.circleAt({ x: cx, y: cy }, { value: radius }, circle)
-    Circles.circleAt({ x: cx, y: cy }, { value: radius }, circleVisual)
+    const circleVisual = chart.visuals.circle("baseline-circle")
+    const circle       = chart.shapes.circle()
+    Circles.circleAt([0, 0], radius, circle)
+    Circles.circleAt([0, 0], radius, circleVisual)
 
     // ─── Filled area + outline ─────────────────────────────────────────
-    const filledArea   = canvas.visuals.polygon("filled-area")
-    const curveOutline = canvas.visuals.polygon("curve-outline")
+    const filledArea   = chart.visuals.polygon("filled-area")
+    const curveOutline = chart.visuals.polygon("curve-outline")
 
-    // ─── Angle offset value ────────────────────────────────────────────
-    const angleOffset = canvas.values.real(0)
+    // ─── Rotation handle — starts at 3 o'clock (angle 0) ──────────────
+    const rotHandle   = chart.handles.disk("rot-handle", [radius, 0])
+    const angleOffset = chart.values.real(0)
 
-    // ─── Rotation handle — starts at 3 o'clock (angle = 0) ───────────
-    const rotHandle = canvas.handles.disk("rot-handle", [cx + radius, cy])
-
-    // ─── Reactive block ────────────────────────────────────────────────
+    // Keep the handle on the circle; its angle around the centre turns the chart
     Reactive.do([rotHandle], () => {
-        // Snap handle to circle perimeter
-        const dx  = rotHandle.x - cx
-        const dy  = rotHandle.y - cy
-        const len = Math.sqrt(dx * dx + dy * dy)
-        if (len > 0) {
-            Points.move({ x: cx, y: cy }, (dx / len) * radius, (dy / len) * radius, rotHandle)
-            angleOffset.value = Math.atan2(dy, dx)
-        }
+        Circles.closestPoint(circle, rotHandle, rotHandle)
+        Points.angleAround([0, 0], rotHandle, angleOffset)
+    })
 
+    // ─── Chart ─────────────────────────────────────────────────────────
+    Reactive.do([angleOffset], () => {
         Curves.filledAlongCircle(circle, values, angleOffset, true, filledArea)
         Curves.alongCircleUniform(circle, values, angleOffset, true, curveOutline)
-    }, true)
+    })
 }

@@ -1,0 +1,53 @@
+/* demos-grids-snap-<class> */
+
+.demos-grids-snap-chart {
+    fill: rgba(99, 102, 241, 0.04);
+    stroke: none;
+}
+
+.demos-grids-snap-line {
+    stroke: #94a3b8;
+    stroke-width: 1px;
+}
+
+.demos-grids-snap-handle {
+    fill: #1e293b;
+    stroke: #fff;
+    stroke-width: 3px;
+    r: 10px;
+    cursor: grab;
+}
+
+.demos-grids-snap-tick-x,
+.demos-grids-snap-tick-y {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-grids-snap-tick-x { text-anchor: middle; }
+.demos-grids-snap-tick-y { text-anchor: end; }
+
+.demos-grids-snap-readout {
+    fill: #1e293b;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: start;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-grids-snap-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}

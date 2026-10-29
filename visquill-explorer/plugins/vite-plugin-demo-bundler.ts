@@ -1,4 +1,4 @@
-import { Plugin } from 'vite'
+import { Plugin, PluginOption } from 'vite'
 import * as fs from 'fs'
 import * as path from 'path'
 import { build } from 'vite'
@@ -11,6 +11,8 @@ interface DemoTarget {
 interface DemoBundlerOptions {
     targets: DemoTarget[]
     exclude?: string[]
+    /** Plugins for the demo build (e.g. the third-party licence list) */
+    plugins?: PluginOption[]
     /** Output folder the target outDirs are in (default 'dist') */
     distDir?: string
 }
@@ -166,6 +168,7 @@ export function demoBundlerPlugin(options: DemoBundlerOptions): Plugin {
         await build({
             configFile: false,
             logLevel: 'warn',
+            plugins: options.plugins,
             // Asset URLs relative to the chunk, so the build works under any path
             // (the explorer's /visquill-explorer/, the lab pages' /lab/embed/assets/)
             base: './',

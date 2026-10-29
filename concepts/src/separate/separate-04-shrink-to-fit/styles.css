@@ -1,0 +1,71 @@
+/* demos-separate-shrink-to-fit-<class> */
+
+.demos-separate-shrink-to-fit-axis { stroke: #64748b; stroke-width: 1.5px; }
+
+.demos-separate-shrink-to-fit-band   { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1px; stroke-dasharray: 4 4; }
+.demos-separate-shrink-to-fit-bubble { fill: #4f46e5; fill-opacity: 0.55; stroke: #4f46e5; stroke-width: 1px; }
+
+.demos-separate-shrink-to-fit-scale {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: end;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-shrink-to-fit-handle {
+    fill: #fff;
+    stroke: #1e293b;
+    stroke-width: 2px;
+    r: 8px;
+    cursor: grab;
+}
+
+.demos-separate-shrink-to-fit-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-shrink-to-fit-row-title {
+    fill: #64748b;
+    font-size: 13px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-shrink-to-fit-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-separate-shrink-to-fit-button:hover { fill: #f1f5f9; }
+
+.demos-separate-shrink-to-fit-button.demos-separate-shrink-to-fit-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-separate-shrink-to-fit-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-shrink-to-fit-button-label.demos-separate-shrink-to-fit-active { fill: #fff; }

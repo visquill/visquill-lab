@@ -1,0 +1,54 @@
+/* demos-grids-cells-<class> */
+
+.demos-grids-cells-box {
+    fill: rgba(99, 102, 241, 0.05);
+    stroke: none;
+}
+
+.demos-grids-cells-line {
+    stroke: #94a3b8;
+    stroke-width: 1px;
+}
+
+.demos-grids-cells-cell {
+    fill: rgba(99, 102, 241, 0.25);
+    stroke: #6366f1;
+    stroke-width: 2px;
+}
+
+.demos-grids-cells-corner {
+    fill: #64748b;
+    stroke: #fff;
+    stroke-width: 2px;
+    r: 8px;
+    cursor: grab;
+}
+
+.demos-grids-cells-probe {
+    fill: #1e293b;
+    stroke: #fff;
+    stroke-width: 3px;
+    r: 10px;
+    cursor: grab;
+}
+
+.demos-grids-cells-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-grids-cells-readout {
+    fill: #1e293b;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: start;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

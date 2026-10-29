@@ -1,0 +1,55 @@
+/* demos-timeline-compressed-<class> */
+
+.demos-timeline-compressed-year-line {
+    stroke: #e2e8f0;
+    stroke-width: 1px;
+}
+
+.demos-timeline-compressed-event {
+    fill: #4f46e5;
+    stroke: none;
+}
+
+.demos-timeline-compressed-year-label {
+    fill: #64748b;
+    font-size: 11px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: hanging;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-timeline-compressed-end {
+    fill: #1e293b;
+    stroke: #fff;
+    stroke-width: 2px;
+    r: 9px;
+    cursor: ew-resize;
+}
+
+.demos-timeline-compressed-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-timeline-compressed-axis {
+    stroke: #94a3b8;
+    stroke-width: 1.5px;
+}
+
+.demos-timeline-compressed-row-name {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: end;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

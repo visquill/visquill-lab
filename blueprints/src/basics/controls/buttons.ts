@@ -77,7 +77,7 @@ export function button(
         const labelStyle = label.style ?? DEFAULT_LABEL_STYLE
         const anchorX = label.anchorX ?? "center"
         const anchorY = label.anchorY ?? "center"
-        const labelVisual = group.text.labelAt(label.text, [0, 0], true, 0, 0, true, labelStyle)
+        const labelVisual = group.text.labelAt(label.text, [0, 0], labelStyle)
         Attach.pointToRectangle(labelVisual, frame, {
             anchorX,
             anchorY

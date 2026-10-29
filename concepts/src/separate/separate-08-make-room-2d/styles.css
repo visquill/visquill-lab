@@ -1,0 +1,74 @@
+/* demos-separate-make-room-2d-<class> */
+
+.demos-separate-make-room-2d-disc { fill: #4f46e5; fill-opacity: 0.08; stroke: #4f46e5; stroke-width: 1.5px; }
+
+.demos-separate-make-room-2d-bubble-a { fill: #4f46e5; fill-opacity: 0.8; stroke: #fff; stroke-width: 0.5px; }
+.demos-separate-make-room-2d-bubble-b { fill: #f59e0b; fill-opacity: 0.85; stroke: #fff; stroke-width: 0.5px; }
+.demos-separate-make-room-2d-bubble-c { fill: #0d9488; fill-opacity: 0.8; stroke: #fff; stroke-width: 0.5px; }
+
+/* From each bubble's own position to where it is now. */
+.demos-separate-make-room-2d-home-line { stroke: #94a3b8; stroke-width: 1px; }
+
+.demos-separate-make-room-2d-handle {
+    fill: #fff;
+    stroke: #1e293b;
+    stroke-width: 2px;
+    r: 8px;
+    cursor: grab;
+}
+
+.demos-separate-make-room-2d-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-make-room-2d-row-title {
+    fill: #64748b;
+    font-size: 13px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-make-room-2d-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-separate-make-room-2d-button:hover { fill: #f1f5f9; }
+
+.demos-separate-make-room-2d-button.demos-separate-make-room-2d-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-separate-make-room-2d-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-make-room-2d-button-label.demos-separate-make-room-2d-active { fill: #fff; }
+
+.demos-separate-make-room-2d-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

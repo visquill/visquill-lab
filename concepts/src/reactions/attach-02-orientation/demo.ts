@@ -27,7 +27,6 @@ const sliderY    = 70
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-attach-orientation-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     const instructions = canvas.text.label(
         "Drag the slider to move along the path",

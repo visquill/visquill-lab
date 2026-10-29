@@ -22,7 +22,7 @@ ratio = options.stackedCurves ? ratio + value : value
 Points.placeOnSegment(ray.at(0), ray.at(1), ratio, curve.at(rayIndex))
 ```
 
-Changing the data animates every value with `Animate.real.eased`; the controls animate the radius and the ray length. All values are divided by the largest stack in the data, so no stack goes past the outer circle.
+Changing the data animates every value with `Animate.real.eased`; the buttons animate the radius and the ray length to their next value. All values are divided by the largest stack in the data, so no stack goes past the outer circle.
 
 ## API
 

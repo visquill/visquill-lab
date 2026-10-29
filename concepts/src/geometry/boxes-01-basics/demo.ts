@@ -38,7 +38,6 @@ export function run(div: HTMLDivElement) {
     // so either handle can be dragged past the other without breaking.
     const hTL = canvas.handles.disk("handle", startTopLeft)
     const hBR = canvas.handles.disk("handle", startBottomRight)
-    canvas.handles.defaultZIndex = 1
 
     const box = canvas.visuals.box("box-fill")
     Reactive.do([hTL, hBR], () => {

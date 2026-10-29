@@ -32,7 +32,6 @@ const threshold = 80            // snap distance in pixels
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-reactive-conditional-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── Instruction label ────────────────────────────────────────────
     const instructions = canvas.text.label(

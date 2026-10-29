@@ -1,0 +1,68 @@
+/* demos-simplify-<class> */
+
+.demos-simplify-shadow {
+    fill: none;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+}
+
+.demos-simplify-line-full,
+.demos-simplify-line-lttb,
+.demos-simplify-line-minmax,
+.demos-simplify-line-dp,
+.demos-simplify-line-envelope {
+    fill: none;
+    stroke-width: 1.5px;
+    stroke-linejoin: round;
+}
+
+.demos-simplify-line-full     { stroke: #1e293b; stroke-width: 1px; }
+.demos-simplify-line-lttb     { stroke: #4f46e5; }
+.demos-simplify-line-minmax   { stroke: #0d9488; }
+.demos-simplify-line-dp       { stroke: #f59e0b; }
+.demos-simplify-line-envelope { stroke: #db2777; }
+
+.demos-simplify-row-label {
+    fill: #334155;
+    font-size: 13px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-simplify-slider-track {
+    stroke: #cbd5e1;
+    stroke-width: 3px;
+    stroke-linecap: round;
+}
+
+.demos-simplify-slider-handle {
+    fill: #1e293b;
+    stroke: #fff;
+    stroke-width: 2px;
+    r: 8px;
+    cursor: grab;
+}
+
+.demos-simplify-slider-handle:hover {
+    fill: #334155;
+}
+
+.demos-simplify-slider-label {
+    fill: #64748b;
+    font-size: 13px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-simplify-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}

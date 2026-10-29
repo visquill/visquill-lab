@@ -1,0 +1,107 @@
+/* demos-declutter-lollipops-<class> */
+
+.demos-declutter-lollipops-axis { stroke: #94a3b8; stroke-width: 1.5px; }
+
+.demos-declutter-lollipops-year {
+    fill: #64748b;
+    font-size: 11px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* A lollipop: stem and bubble fade in and out together. */
+.demos-declutter-lollipops-stem {
+    stroke: #a5b4fc;
+    stroke-width: 1.5px;
+    transition: opacity 150ms;
+}
+
+.demos-declutter-lollipops-bubble {
+    fill: #4f46e5;
+    fill-opacity: 0.8;
+    stroke: #fff;
+    stroke-width: 1px;
+    transition: opacity 150ms;
+}
+
+.demos-declutter-lollipops-hidden { opacity: 0; }
+
+.demos-declutter-lollipops-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-declutter-lollipops-data-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-declutter-lollipops-zoom {
+    fill: #64748b;
+    font-size: 13px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    text-anchor: end;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+
+.demos-declutter-lollipops-row-title {
+    fill: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-declutter-lollipops-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-declutter-lollipops-button:hover { fill: #f1f5f9; }
+
+.demos-declutter-lollipops-button.demos-declutter-lollipops-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-declutter-lollipops-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-declutter-lollipops-button-label.demos-declutter-lollipops-active { fill: #fff; }
+
+.demos-declutter-lollipops-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

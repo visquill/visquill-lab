@@ -1,0 +1,85 @@
+/* demos-declutter-bubbles-<class> */
+
+/* A bubble per town; fades in and out with the zoom. */
+.demos-declutter-bubbles-bubble {
+    fill: #4f46e5;
+    fill-opacity: 0.75;
+    stroke: #fff;
+    stroke-width: 1px;
+    transition: opacity 150ms;
+}
+
+.demos-declutter-bubbles-hidden { opacity: 0; }
+
+/* The panel with the instructions and the zoom. */
+.demos-declutter-bubbles-panel { fill: #fff; fill-opacity: 0.92; stroke: #cbd5e1; stroke-width: 1px; rx: 4px; }
+
+.demos-declutter-bubbles-instructions {
+    fill: #475569;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-declutter-bubbles-zoom {
+    fill: #475569;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-declutter-bubbles-zoom { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 13px; }
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+
+.demos-declutter-bubbles-row-title {
+    fill: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-declutter-bubbles-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-declutter-bubbles-button:hover { fill: #f1f5f9; }
+
+.demos-declutter-bubbles-button.demos-declutter-bubbles-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-declutter-bubbles-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-declutter-bubbles-button-label.demos-declutter-bubbles-active { fill: #fff; }
+
+.demos-declutter-bubbles-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

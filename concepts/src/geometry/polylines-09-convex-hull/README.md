@@ -4,36 +4,31 @@ Build a smooth baseline beside a stretch of route, as a base for charts that fol
 
 ## How it works
 
-The stretch inside the window comes from the same windowing as `polylines-08-windowing`. From there, the reaction runs four steps. The slice is wrapped in its convex hull, and the hull is offset:
+`Polylines.clipToBox` finds the parts of the route inside the window (see `polylines-08-windowing`). The baseline covers one stretch, from the first entry to the last exit:
 
 ```ts
-ConvexHulls.topStart(segSlice, hullPolygon);
-// …
-const offsetHull = Offsets.polygon(hullPolygon, offset.value, true, 1);
+const from = ranges[0][0];
+const to   = ranges[ranges.length - 1][1];
+Polylines.slice(polyline, from, to, stretch);
 ```
 
-To find the part of the offset hull that faces away from the route, it takes the route's pins at both ends of the slice. Each pin is turned left and moved out by the offset. Where they land on the offset hull marks the ends of the baseline:
+`Offsets.besideRoute` builds the baseline on one side of the stretch. It wraps the stretch's points on that side in their convex hull, grows it by the offset with rounded corners, and cuts it at the perpendiculars through the stretch's ends:
 
 ```ts
-const dirs = Polylines.pinsAt(polyline, [{ value: start }, { value: end }]);
-const a1   = Pins.moveForward(Pins.rotateLeft(dirs[0]), offset.value);
-const a2   = Pins.moveForward(Pins.rotateLeft(dirs[1]), offset.value);
-const pos1 = Polygons.closestPosition(offsetHull, a1);
-const pos2 = Polygons.closestPosition(offsetHull, a2);
-
-Polygons.slice(offsetHull, pos1, pos2, baseline);
+Offsets.besideRoute(stretch, offset, left, CORNER_POINTS, baseline);
 ```
 
-Offsetting the route directly could self-intersect at sharp bends; the convex hull cannot.
+`left` means the left of the direction of travel, from the route's first point to its last. The baseline runs in the same direction, so a chart drawn on it with the same `left` points away from the route.
 
 ## API
 
-- `ConvexHulls.topStart`: the convex hull of the slice
-- `Offsets.polygon`: grows the hull by the offset
-- `Polylines.pinsAt`: the route's pins at the slice ends
-- `Pins.rotateLeft`, `Pins.moveForward`: the anchor points beside the route
-- `Polygons.closestPosition`, `Polygons.slice`: the baseline as part of the offset hull
-- `Values.lerp`, `Values.inverseLerp`: map the slider to the offset and back
+- `Polylines.clipToBox`: the parts of the route inside the window, as ratio ranges
+- `Polylines.slice`: the stretch between two ratios
+- `Offsets.besideRoute`: the baseline beside the stretch
+
+## Notes
+
+Where the first or last edge of the stretch is steep on the chosen side, the baseline starts or ends farther than the offset from the route.
 
 ## See also
 

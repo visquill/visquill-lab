@@ -19,7 +19,6 @@ const labelOffsetBelow = 28          // name below a handle
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-reactive-basics-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── Track ────────────────────────────────────────────────────────────
     const track = canvas.visuals.segment("track",[trackLeft, trackY], [trackRight, trackY])

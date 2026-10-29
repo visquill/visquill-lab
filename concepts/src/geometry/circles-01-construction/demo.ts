@@ -17,7 +17,6 @@ const startRadius = 120
 export function run(div: HTMLDivElement) {
     const rvg = VisQuill.create(div, "demos-circles-construction-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── circleAt ─────────────────────────────────────────────────────
     // The simplest construction: a fixed centre and a draggable radius.

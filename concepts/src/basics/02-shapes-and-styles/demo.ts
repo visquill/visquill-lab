@@ -83,6 +83,6 @@ export function run(div: HTMLDivElement) {
     ])
 
     // Text along a path — the text follows the shape of the polyline
-    // Args: text, path to follow, distance from the path (px), flip, class
-    canvas.text.labelAlongPolyline("Shapes & Styles", polyline, 5, false, "text-on-path")
+    // Options: distance from the path (px, positive = left of its direction)
+    canvas.text.labelAlongPolyline("Shapes & Styles", polyline, "text-on-path", { offset: 5 })
 }

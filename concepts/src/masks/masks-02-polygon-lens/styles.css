@@ -1,0 +1,46 @@
+/* demos-masks-polygon-lens-<class> */
+
+/* All readings, small and grey. */
+.demos-masks-polygon-lens-plain { fill: #cbd5e1; }
+
+/* The readings in the lens, coloured by group. */
+.demos-masks-polygon-lens-group-0 { fill: #4f46e5; fill-opacity: 0.85; }
+.demos-masks-polygon-lens-group-1 { fill: #f59e0b; fill-opacity: 0.9; }
+.demos-masks-polygon-lens-group-2 { fill: #0891b2; fill-opacity: 0.85; }
+
+/* The lens's edge; not masked. */
+.demos-masks-polygon-lens-outline {
+    fill: none;
+    stroke: #1e293b;
+    stroke-width: 1.5px;
+    stroke-dasharray: 6 4;
+    pointer-events: none;
+}
+
+.demos-masks-polygon-lens-handle {
+    fill: #fff;
+    stroke: #1e293b;
+    stroke-width: 2px;
+    r: 7px;
+    cursor: grab;
+}
+
+.demos-masks-polygon-lens-instructions {
+    fill: #94a3b8;
+    font-size: 12px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-masks-polygon-lens-readout {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

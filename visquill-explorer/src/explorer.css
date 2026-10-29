@@ -1,7 +1,7 @@
 /* ==========================
    Viewer-scoped CSS
-   Colors, fonts and spacing come from the site tokens (vq-tokens.css, copied from
-   visquill-site). Gold is used for thin indicators only (bars, underlines, focus),
+   Colors, fonts and spacing come from the site tokens (vq-tokens.css, the
+   visquill.com design tokens). Gold is used for thin indicators only (bars, underlines, focus),
    never for text: it fails contrast on cream and white.
    ========================== */
 

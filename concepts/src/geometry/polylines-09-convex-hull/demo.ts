@@ -3,29 +3,27 @@
 // @group Polylines
 
 /**
- * Demonstrates how to derive a curved baseline from a polyline slice using
- * a convex hull and polygon offset.
+ * Demonstrates how to build a baseline beside a stretch of route, as a base
+ * for charts that follow the route.
  *
- * This builds directly on the Polyline Windowing demo. The windowed slice
- * is wrapped in a convex hull, expanded outward with Offsets.polygon, and
- * then the "far side" of the hull — the side running parallel to the slice
- * but offset away from it — is extracted with Polygons.slice as the baseline.
+ * This builds on the Polyline Windowing demo. Polylines.clipToBox finds the
+ * parts of the route inside the window; the stretch from the first entry to
+ * the last exit is sliced out. Offsets.besideRoute then builds a baseline on
+ * one side of that stretch: it wraps the stretch's points on that side, grows
+ * them by the offset with rounded corners and cuts the result at the
+ * perpendiculars through the stretch's ends. The baseline runs in the route's
+ * direction, so the same side points away from the route on the baseline too.
  *
- * The result is a smooth curve that follows the shape and orientation of the
- * original path. Perpendicular bars rising from this baseline would form a
- * chart that respects the geometry of the route.
- *
- * Drag the window corners to change the slice. Drag the offset slider to
- * see how the baseline moves away from the route.
+ * Drag the window corners to change the stretch, drag the offset slider to
+ * move the baseline away from the route, and switch the side with the
+ * buttons.
  */
 
 import {
-    VisQuill, Reactive, Boxes, Points, Segments, Polylines, Polygons,
-    ConvexHulls, Offsets, Pins, Values,
-    type Box, type Polyline,
+    VisQuill, Reactive, Boxes, Points, Segments, Polylines,
+    Offsets, Values, Svg,
 } from "@visquill/visquill-gdk";
 import "./styles.css";
-import { segmentBoxIntersection } from "../../utils/geometry";
 
 // ── Layout ────────────────────────────────────────────────────────────────────
 
@@ -42,15 +40,21 @@ const OFFSET_MIN   = 20;
 const OFFSET_MAX   = 120;
 const OFFSET_START = 60;
 
+// Points inside each rounded corner of the baseline
+const CORNER_POINTS = 6;
+
+const buttonWidth  = 70;
+const buttonHeight = 24;
+const buttonGap    = 6;
+
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-hull-baseline-");
     const canvas = rvg.canvas;
-    canvas.handles.defaultZIndex = 1;
 
     // ── Instructions ──────────────────────────────────────────────────────────
 
     const instructions = canvas.text.label(
-        "Drag the window corners or offset handle to reshape the baseline",
+        "Drag the window corners or the offset handle, switch the side",
         "instructions"
     );
     Reactive.do([rvg.frame], () => {
@@ -61,10 +65,9 @@ export function run(div: HTMLDivElement) {
 
     const polyline = Polylines.smooth(POLYLINE_POINTS, SMOOTHING);
 
-    // Dimmed prefix / suffix outside the window; highlighted slice inside
-    const segPrefix = canvas.visuals.polyline("seg-prefix");
-    const segSlice  = canvas.visuals.polyline("seg-slice");
-    const segSuffix = canvas.visuals.polyline("seg-suffix");
+    // The whole route dimmed, the stretch inside the window on top of it
+    Polylines.copy(polyline, canvas.visuals.polyline("route"));
+    const stretch = canvas.visuals.polyline("stretch");
 
     // ── Draggable window ──────────────────────────────────────────────────────
 
@@ -104,97 +107,72 @@ export function run(div: HTMLDivElement) {
         sliderLabel.value = `offset  ${Math.round(offset.value)} px`;
     }, true);
 
-    // ── Hull and baseline visuals ─────────────────────────────────────────────
+        // ── Side buttons ──────────────────────────────────────────────────────────
+    //
+    // Left and right are seen from the route: walking from its first point
+    // to its last, here from the left of the canvas to the right.
 
-    const hullPolygon = canvas.visuals.polygon("hull");
-    const baseline    = canvas.visuals.polyline("baseline");
+    const left    = canvas.values.bool(true);
+    const title   = canvas.text.label("side", "row-title");
+    const buttons = ["left", "right"].map(name =>
+        ({ box: canvas.visuals.box("button"), label: canvas.text.label(name, "button-label") }));
+    const note    = canvas.text.label("", "note");
+    const notes   = [
+        "Left of the direction of travel: the route runs left to right, so the baseline lies above it.",
+        "Right of the direction of travel: below the route.",
+    ];
 
-    // ── Reactive computation ──────────────────────────────────────────────────
+    Reactive.do([rvg.frame], () => {
+        const rowLeft = Points.move(Boxes.bottomLeft(rvg.frame), 20, -130);
+        Points.move(rowLeft, 0, buttonHeight / 2, title);
+        buttons.forEach(({ box, label }, i) => {
+            Boxes.box(Points.moveRight(rowLeft, 50 + i * (buttonWidth + buttonGap)), buttonWidth, buttonHeight, box);
+            Boxes.center(box, label);
+        });
+        Points.move(rowLeft, 50, buttonHeight + 16, note);
+    });
 
-    Reactive.do([windowBox, polyline, offset], () => {
-        const result = windowPolyline(polyline, windowBox);
+    const select = (index: number) => {
+        buttons.forEach(({ box, label }, i) => {
+            const directive = i === index ? "@class active" : "@class-remove active";
+            box.applyStyleDirective(directive);
+            label.applyStyleDirective(directive);
+        });
+        note.value = notes[index];
+        left.value = index === 0;
+    };
+    buttons.forEach(({ box }, i) => Svg.get(box).addEventListener("click", () => select(i)));
+    select(0);
 
-        if (!result) {
-            Polylines.slicePrefix(polyline, 0,   segPrefix);
-            Polylines.slice(polyline, 0, 0,      segSlice);
-            Polylines.sliceSuffix(polyline, 1,   segSuffix);
-            hullPolygon.elements.length = 0;
-            baseline.elements.length    = 0;
+    // ── Baseline ──────────────────────────────────────────────────────────────
+
+    const baseline = canvas.visuals.polyline("baseline");
+    const ranges: [number, number][] = [];
+
+    Reactive.do([windowBox, offset, left], () => {
+        // ── 1. Stretch ────────────────────────────────────────────────────────
+        //
+        // clipToBox returns every part inside the window; the baseline covers
+        // one stretch, from the first entry to the last exit.
+
+        Polylines.clipToBox(polyline, windowBox, ranges);
+
+        if (ranges.length === 0) {
+            stretch.elements.length  = 0;
+            baseline.elements.length = 0;
             return;
         }
 
-        const { start, end } = result;
+        const from = ranges[0][0];
+        const to   = ranges[ranges.length - 1][1];
+        Polylines.slice(polyline, from, to, stretch);
 
-        // ── 1. Slice ──────────────────────────────────────────────────────────
-
-        Polylines.slicePrefix(polyline, start, segPrefix);
-        Polylines.slice(polyline, start, end,  segSlice);
-        Polylines.sliceSuffix(polyline, end,   segSuffix);
-
-        // ── 2. Convex hull ────────────────────────────────────────────────────
+        // ── 2. Baseline ───────────────────────────────────────────────────────
         //
-        // ConvexHulls.topStart wraps the slice vertices in a convex polygon,
-        // starting from the topmost point. Consistent winding makes the hull
-        // boundary positions predictable for Polygons.slice later.
-        // The result is written into hullPolygon so it is visible.
+        // besideRoute depends only on the stretch's points: it lies `offset`
+        // away on the chosen side and runs from the first point's end to the
+        // last point's, in the route's direction.
 
-        ConvexHulls.topStart(segSlice, hullPolygon);
-
-        // ── 3. Offset ─────────────────────────────────────────────────────────
-        //
-        // Expands the hull outward by the current offset distance.
-        // Returns a plain polygon value — not a reactive object.
-        // The third argument (true) offsets to the left of the hull's
-        // winding, which is outward here; the fourth (1) adds one extra
-        // point at each corner.
-
-        const offsetHull = Offsets.polygon(hullPolygon, offset.value, true, 1);
-
-        // ── 4. Extract the baseline ───────────────────────────────────────────
-        //
-        // Pins at the slice start and end give the local route direction.
-        // Rotating each pin left (90°) and stepping forward by the offset
-        // places anchor points on the far side of the hull. closestPosition
-        // locates those anchors on the hull boundary; Polygons.slice extracts
-        // the arc between them directly into the baseline visual.
-
-        const dirs = Polylines.pinsAt(polyline, [{ value: start }, { value: end }]);
-        const a1   = Pins.moveForward(Pins.rotateLeft(dirs[0]), offset.value);
-        const a2   = Pins.moveForward(Pins.rotateLeft(dirs[1]), offset.value);
-        const pos1 = Polygons.closestPosition(offsetHull, a1);
-        const pos2 = Polygons.closestPosition(offsetHull, a2);
-
-        Polygons.slice(offsetHull, pos1, pos2, baseline);
+        Offsets.besideRoute(stretch, offset, left, CORNER_POINTS, baseline);
     });
-}
-
-// ── Windowing ─────────────────────────────────────────────────────────────────
-
-interface WindowResult { start: number; end: number }
-
-function windowPolyline(polyline: Polyline, box: Box): WindowResult | null {
-    const verts = polyline.elements;
-    const n     = verts.length;
-    let first = -1, last = -1;
-
-    for (let i = 0; i < n; i++) {
-        if (Boxes.containsPoint(box, verts[i]).value) {
-            if (first === -1) first = i;
-            last = i;
-        }
-    }
-    if (first === -1) return null;
-
-    const entryPt = first > 0
-        ? (segmentBoxIntersection(verts[first - 1], verts[first], box) ?? verts[first])
-        : verts[first];
-    const exitPt = last < n - 1
-        ? (segmentBoxIntersection(verts[last], verts[last + 1], box) ?? verts[last])
-        : verts[last];
-
-    const start = Polylines.closestPosition(polyline, entryPt).value;
-    const end   = Polylines.closestPosition(polyline, exitPt).value;
-    if (start >= end) return null;
-
-    return { start, end };
 }

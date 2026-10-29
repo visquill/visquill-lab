@@ -1,0 +1,34 @@
+/* demos-separate-pinned-<class> */
+
+.demos-separate-pinned-bubble-a { fill: #4f46e5; fill-opacity: 0.8; stroke: #fff; stroke-width: 0.5px; }
+.demos-separate-pinned-bubble-b { fill: #f59e0b; fill-opacity: 0.85; stroke: #fff; stroke-width: 0.5px; }
+.demos-separate-pinned-bubble-c { fill: #0d9488; fill-opacity: 0.8; stroke: #fff; stroke-width: 0.5px; }
+
+/* From each bubble's own position to where it is now. */
+.demos-separate-pinned-home-line { stroke: #94a3b8; stroke-width: 1px; }
+
+.demos-separate-pinned-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-pinned-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-pinned-bubble-a,
+.demos-separate-pinned-bubble-b,
+.demos-separate-pinned-bubble-c { cursor: pointer; }
+
+/* A pinned bubble: dark ring. */
+.demos-separate-pinned-pinned { stroke: #1e293b; stroke-width: 2.5px; }

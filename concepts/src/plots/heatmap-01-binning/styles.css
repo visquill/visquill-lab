@@ -1,0 +1,64 @@
+/* demos-heatmap-binning-<class> */
+
+.demos-heatmap-binning-chart {
+    fill: none;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+}
+
+.demos-heatmap-binning-cell {
+    fill: #4f46e5;
+    stroke: #fff;
+    stroke-width: 1px;
+}
+
+.demos-heatmap-binning-dot {
+    fill: #0f172a;
+    fill-opacity: 0.45;
+    stroke: none;
+    pointer-events: none;
+}
+
+.demos-heatmap-binning-readout {
+    fill: #1e293b;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: start;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-heatmap-binning-slider-track {
+    stroke: #cbd5e1;
+    stroke-width: 4px;
+    stroke-linecap: round;
+}
+
+.demos-heatmap-binning-slider-label {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-heatmap-binning-slider-handle {
+    fill: #1e293b;
+    stroke: #fff;
+    stroke-width: 2px;
+    r: 9px;
+    cursor: grab;
+}
+
+.demos-heatmap-binning-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}

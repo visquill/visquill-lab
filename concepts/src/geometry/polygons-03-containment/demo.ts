@@ -43,7 +43,6 @@ const colourOutside = '#ef4444'
 export function run(div: HTMLDivElement) {
     const rvg = VisQuill.create(div, "demos-polygon-contains-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── Instruction label ────────────────────────────────────────────
     const instructions = canvas.text.label(

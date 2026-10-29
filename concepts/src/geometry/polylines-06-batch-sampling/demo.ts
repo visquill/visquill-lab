@@ -47,7 +47,6 @@ const sliderBottomOffset  = 55
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-polyline-batch-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── Instruction label ─────────────────────────────────────────────
     const instructions = canvas.text.label(

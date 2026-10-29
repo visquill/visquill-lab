@@ -1,0 +1,100 @@
+/* demos-separate-categories-<class> */
+
+.demos-separate-categories-axis { stroke: #64748b; stroke-width: 1.5px; }
+
+.demos-separate-categories-end-label {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-categories-dot-0 { fill: #4f46e5; }
+.demos-separate-categories-dot-1 { fill: #0d9488; }
+.demos-separate-categories-dot-2 { fill: #f59e0b; }
+.demos-separate-categories-dot-3 { fill: #db2777; }
+.demos-separate-categories-dot-4 { fill: #0284c7; }
+
+.demos-separate-categories-chip {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 13px;
+    cursor: pointer;
+}
+
+.demos-separate-categories-chip:hover { fill: #f1f5f9; }
+
+.demos-separate-categories-chip-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* A switched-off group: grey chip, faded swatch and label. */
+.demos-separate-categories-chip.demos-separate-categories-off       { fill: #f1f5f9; }
+.demos-separate-categories-chip-label.demos-separate-categories-off { fill: #94a3b8; }
+[class*="demos-separate-categories-dot-"].demos-separate-categories-off { fill-opacity: 0.25; }
+
+.demos-separate-categories-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-categories-row-title {
+    fill: #64748b;
+    font-size: 13px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-categories-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-separate-categories-button:hover { fill: #f1f5f9; }
+
+.demos-separate-categories-button.demos-separate-categories-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-separate-categories-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-categories-button-label.demos-separate-categories-active { fill: #fff; }
+
+.demos-separate-categories-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

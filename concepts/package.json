@@ -1,6 +1,6 @@
 {
   "name": "@visquill/visquill-concepts",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -14,7 +14,7 @@
     "build": "tsc"
   },
   "dependencies": {
-    "@visquill/visquill-gdk": "^1.0.2",
+    "@visquill/visquill-gdk": "^1.1.0",
     "maplibre-gl": "^6.13.0"
   },
   "devDependencies": {

@@ -1,0 +1,53 @@
+/* demos-heatmap-fisheye-<class> */
+
+.demos-heatmap-fisheye-chart {
+    fill: none;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+}
+
+.demos-heatmap-fisheye-cell {
+    fill: #4f46e5;
+    stroke: #fff;
+    stroke-width: 1px;
+}
+
+.demos-heatmap-fisheye-focused {
+    fill: none;
+    stroke: #0f172a;
+    stroke-width: 2px;
+    pointer-events: none;
+}
+
+.demos-heatmap-fisheye-value {
+    fill: #0f172a;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    paint-order: stroke;
+    stroke: #fff;
+    stroke-width: 3px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-heatmap-fisheye-handle {
+    fill: #0f172a;
+    fill-opacity: 0.25;
+    stroke: #0f172a;
+    stroke-width: 1.5px;
+    r: 7px;
+    cursor: grab;
+}
+
+.demos-heatmap-fisheye-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}

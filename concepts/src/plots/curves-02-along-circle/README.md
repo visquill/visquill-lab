@@ -2,11 +2,33 @@
 
 A polar (radar) chart plotted against a circular baseline.
 
-## What you see
+## How it works
 
-A fixed circle in grey serves as the baseline. A light-blue filled area shows the data plotted radially outward from the circle. A darker outline sits on top of it. A single handle on the circle perimeter controls the angle offset — dragging it rotates the entire chart, showing the same dataset at different angular orientations.
+Twelve values are spread evenly around a fixed circle. Each value moves its point outward from the circle by that many pixels. `Curves.filledAlongCircle` returns the band between the circle and these points, `Curves.alongCircleUniform` the outline on top:
 
-## Key concepts
+```ts
+Curves.filledAlongCircle(circle, values, angleOffset, true, filledArea)
+Curves.alongCircleUniform(circle, values, angleOffset, true, curveOutline)
+```
 
-- **`Curves.filledAlongCircle(circle, values, angleOffset, left, result)`** — produces the closed filled polygon stitched between the circle and its radially offset curve
-- **`Curves.alongCircleUniform(circle, values, angleOffset, left, result)`** — produces the offset curve itself with values distributed uniformly around the full circle; drawn on top of the filled area as the outline
+`true` puts the points to the left of the travel direction, which on a circle is outward; `false` would point them inward.
+
+The handle sets `angleOffset`, the angle of the first value. Its own reaction keeps it on the circle and reads its angle around the centre:
+
+```ts
+Circles.closestPoint(circle, rotHandle, rotHandle)
+Points.angleAround([0, 0], rotHandle, angleOffset)
+```
+
+## API
+
+- `Curves.filledAlongCircle`: the band between a circle and its offset curve
+- `Curves.alongCircleUniform`: the offset curve, values spread evenly around the circle
+- `Circles.circleAt`: the baseline from centre and radius
+- `Circles.closestPoint`: keeps the handle on the circle
+- `Points.angleAround`: the handle's angle, written into `angleOffset`
+
+## See also
+
+- `plots/curves-01-along-polyline`
+- `animations/07-radar-charts`

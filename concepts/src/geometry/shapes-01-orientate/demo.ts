@@ -46,7 +46,6 @@ const targetOrientationStart: [number, number] = [cx + 120, cy - 100]
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-shapes-orientate-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── Instruction label ────────────────────────────────────────────
     const instructions = canvas.text.label(

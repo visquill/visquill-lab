@@ -1,34 +1,36 @@
 # Polyline Windowing
 
-Find the part of a polyline that runs through a box, as a range of ratios along it.
+Find the parts of a polyline that run through a box, as ranges of ratios along it.
 
 ## How it works
 
-The GDK has no function that clips a polyline to a box, so `windowPolyline` in the demo does it in three steps. It walks the vertices with `Boxes.containsPoint` to find the first and last vertex inside. It intersects the edges just before and after them with the box sides (`segmentBoxIntersection` from `concepts/src/utils/geometry.ts`). Then `Polylines.closestPosition` turns the two crossing points into ratios:
+`Polylines.clipToBox` returns every part of the polyline inside the box as a `[from, to]` range, in order along the line. A line that leaves the box and comes back gives one range per part. Passing an array as the last argument fills it in place:
 
 ```ts
-const start = Polylines.closestPosition(polyline, entryPt).value;
-const end   = Polylines.closestPosition(polyline, exitPt).value;
+Polylines.clipToBox(polyline, windowBox, ranges);
 ```
 
-With the ratios, the three slice functions draw the line in three parts:
+Each range drives one highlighted slice, and the entry and exit dots sit at its two ratios:
 
 ```ts
-Polylines.slicePrefix(polyline, start, segPrefix);
-Polylines.slice(polyline, start, end,  segSlice);
-Polylines.sliceSuffix(polyline, end,   segSuffix);
+const [from, to] = ranges[i];
+Polylines.slice(polyline, from, to, part);
+Polylines.pointAt(polyline, from, entryDots[i]);
+Polylines.pointAt(polyline, to,   exitDots[i]);
 ```
+
+The slices come from a fixed pool of visuals; parts beyond the number of ranges are hidden.
 
 ## API
 
-- `Boxes.containsPoint`: whether a point lies in a box
+- `Polylines.clipToBox`: the parts of a polyline inside a box, as ratio ranges
+- `Polylines.slice`: the part between two ratios
+- `Polylines.pointAt`: the point at a ratio
 - `Boxes.spannedBox`: the window from its two corner handles
-- `Polylines.closestPosition`: the ratio of the nearest point on a polyline
-- `Polylines.slicePrefix`, `Polylines.slice`, `Polylines.sliceSuffix`: the parts before, between and after two ratios
 
 ## Notes
 
-The range runs from the first entry to the last exit. A line that leaves the box and comes back counts as one range.
+A part that touches the box only at one point is left out.
 
 ## See also
 

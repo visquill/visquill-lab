@@ -101,3 +101,25 @@
     pointer-events: none;
     user-select: none;
 }
+
+/* ─── Buttons ────────────────────────────────────────────────────────── */
+
+.demos-lenses-single-hedgehog-path-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-lenses-single-hedgehog-path-button:hover { fill: #f1f5f9; }
+
+.demos-lenses-single-hedgehog-path-button-label {
+    fill: #1e293b;
+    font-size: 13px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

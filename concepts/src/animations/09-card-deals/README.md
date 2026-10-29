@@ -4,31 +4,28 @@ Animate a layer's anchor pin to move and turn everything in the layer.
 
 ## How it works
 
-Each card is a layer with the card drawn around the layer's origin. The layer's anchor is a pin: a position and an orientation. `Animate.pin.eased` animates both, so one call moves and turns the card:
+Each card is a layer drawn around its origin; its anchor is a pin (position and orientation). `Animate.pin.easedAll` animates all anchors with one call, so every card moves and turns. `stagger` starts them one after another, in array order:
 
 ```ts
-Animate.pin.eased(cards[i], fanPin(i), 520, {
-    easing: EasingFunctions.easeOutCubic,
-})
+animation?.cancel()
+animation = Animate.pin.easedAll(
+    dealOrder.map(i => cards[i]),
+    dealOrder.map(i => fanPin(i)),
+    520,
+    {stagger: 130, easing: EasingFunctions.easeOutCubic},
+)
 ```
+
+Dealing starts with the last card created, which is drawn on top of the deck. Collecting starts with the two outer cards and ends with the middle one. A click during a move cancels the running animation, including cards that have not started yet; the cards turn around where they are.
 
 The fan positions come from `Pins.placeAndAlignOnCircle`: a pin on a large circle below the cards, turned along the circle's tangent.
 
-```ts
-function fanPin(i: number) {
-    // …
-    return Pins.placeAndAlignOnCircle([ARC_X, ARC_Y], ARC_R, angle)
-}
-```
-
-`setTimeout` staggers the cards. Dealing starts with the last card created, which is drawn on top of the deck; collecting starts with the outer cards.
-
 ## API
 
-- `Animate.pin.eased`: animates a pin's position and orientation together
+- `Animate.pin.easedAll`: animates many pins (position and orientation), one handle for all
+- `RvgEasedOptions.stagger`: delay between the starts of consecutive pins
+- `RvgAnimation.cancel`: stops the animation where it is
 - `Pins.placeAndAlignOnCircle`: a pin on a circle at an angle, turned along the tangent
-- `Pins.withOrientation`: a pin at a point, facing a direction
-- `Pins.copy`: copies a pin into another one
 
 ## Notes
 
@@ -37,3 +34,4 @@ function fanPin(i: number) {
 ## See also
 
 - `animations/02-state-machine`
+- `animations/14-stagger`

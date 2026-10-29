@@ -1,0 +1,77 @@
+/* demos-await-<class> */
+
+.demos-await-route {
+    fill: none;
+    stroke: #cbd5e1;
+    stroke-width: 2px;
+    stroke-dasharray: 4 6;
+}
+
+.demos-await-line {
+    fill: none;
+    stroke: #4f46e5;
+    stroke-width: 5px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.demos-await-target {
+    fill: #f59e0b;
+    stroke: #fff;
+    stroke-width: 2px;
+}
+
+.demos-await-arrow {
+    fill: #1e293b;
+    stroke: #fff;
+    stroke-width: 1.5px;
+    stroke-linejoin: round;
+}
+
+.demos-await-step-name,
+.demos-await-step-state {
+    font-size: 13px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    text-anchor: start;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-await-step-state { font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace; }
+
+.demos-await-pending   { fill: #94a3b8; }
+.demos-await-running   { fill: #4f46e5; font-weight: 600; }
+.demos-await-completed { fill: #1e293b; }
+.demos-await-cancelled { fill: #b45309; font-weight: 600; }
+
+.demos-await-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-await-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-await-button:hover { fill: #f1f5f9; }
+
+.demos-await-button-label {
+    fill: #1e293b;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

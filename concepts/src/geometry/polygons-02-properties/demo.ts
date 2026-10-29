@@ -52,7 +52,6 @@ const initialVertices = Array.from({ length: vertexCount }, (_, i) =>
 export function run(div: HTMLDivElement) {
     const rvg = VisQuill.create(div, "demos-polygon-properties-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
     // ─── Instruction label ────────────────────────────────────────────
     const instructions = canvas.text.label(
         "Drag vertices · Push inward for concave · Cross edges to flip winding",

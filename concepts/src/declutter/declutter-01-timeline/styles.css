@@ -1,0 +1,84 @@
+/* demos-declutter-timeline-<class> */
+
+.demos-declutter-timeline-axis { stroke: #94a3b8; stroke-width: 1.5px; }
+
+.demos-declutter-timeline-year {
+    fill: #64748b;
+    font-size: 11px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Dots: darker for more important events. */
+.demos-declutter-timeline-dot-1 { fill: #a5b4fc; }
+.demos-declutter-timeline-dot-2 { fill: #818cf8; }
+.demos-declutter-timeline-dot-3 { fill: #6366f1; }
+.demos-declutter-timeline-dot-4 { fill: #4f46e5; }
+.demos-declutter-timeline-dot-5 { fill: #3730a3; }
+
+.demos-declutter-timeline-label,
+.demos-declutter-timeline-label-major {
+    fill: #1e293b;
+    font-size: 13px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+    transition: opacity 150ms;
+}
+
+.demos-declutter-timeline-label-major { font-weight: 700; }
+
+.demos-declutter-timeline-hidden { opacity: 0; }
+
+.demos-declutter-timeline-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-declutter-timeline-data-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-declutter-timeline-zoom {
+    fill: #64748b;
+    font-size: 13px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    text-anchor: end;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-declutter-timeline-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-declutter-timeline-button:hover { fill: #f1f5f9; }
+
+.demos-declutter-timeline-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

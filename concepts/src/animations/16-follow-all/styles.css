@@ -1,0 +1,71 @@
+/* demos-follow-all-<class> */
+
+.demos-follow-all-slot {
+    fill: none;
+    stroke: #cbd5e1;
+    stroke-width: 1.5px;
+    stroke-dasharray: 3 3;
+}
+
+.demos-follow-all-dot {
+    fill: #4f46e5;
+    stroke: #fff;
+    stroke-width: 1.5px;
+    r: 7px;
+}
+
+.demos-follow-all-handle {
+    fill: #fff;
+    stroke: #1e293b;
+    stroke-width: 2px;
+    r: 10px;
+    cursor: grab;
+}
+
+.demos-follow-all-status {
+    fill: #1e293b;
+    font-size: 13px;
+    font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-follow-all-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-follow-all-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-follow-all-button:hover { fill: #f1f5f9; }
+
+.demos-follow-all-button.demos-follow-all-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-follow-all-button-label {
+    fill: #1e293b;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-follow-all-button-label.demos-follow-all-active { fill: #fff; }

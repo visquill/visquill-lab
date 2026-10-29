@@ -1,15 +1,14 @@
 // @name Masked Background
 // @category Lenses
 
-import {VisQuill, Reactive, Attach, Boxes, Circles} from "@visquill/visquill-gdk"
-import {Options, Controls} from "@visquill/visquill-blueprints";
+import {VisQuill, Reactive, Attach, Animate, Boxes, Circles, Svg} from "@visquill/visquill-gdk"
 import './styles.css'
 import {createPoints} from "../../utils/decoration";
 
 // Configuration
-// Each Options object cycles through predefined values when control buttons are clicked.
+// The radius button cycles through these values.
 
-const radii = new Options.Pixels({values: [80, 100, 120, 140],title: "Radius", animationTime: 1000})
+const radii = [80, 100, 120, 140]
 
 const dataTypes = ["red", "green", "blue", "orange"]
 const numberOfDataPoints = 100
@@ -26,7 +25,6 @@ const pointBox = Boxes.box([150, 50], 800, 600)
 export function run(div: HTMLDivElement) {
     const rvg = VisQuill.create(div, "demos-")
     const canvas = rvg.layer("lenses-masked-background-")
-    const controls = rvg.layer("controls-")
 
     // Layer organization
     const pointLayer = canvas.layer()
@@ -34,7 +32,10 @@ export function run(div: HTMLDivElement) {
 
     // Lens in dedicated sub-layer for group movement
     const lens = canvas.layer()
-    const lensRadius = radii.bind(lens.values.real())
+    const lensRadius = lens.values.real(radii[0])
+
+    // Controls last, so they sit above the cover
+    const controls = canvas.layer()
 
     // Invisible handle provides drag target for lens
     const handle = canvas.handles.disk("handle", Boxes.center(pointBox))
@@ -44,7 +45,7 @@ export function run(div: HTMLDivElement) {
     createCover()
     createLens()
 
-    Controls.optionsPanel(controls,{anchor: {x: 10, y: 40}, entries:[radii]})
+    createRadiusButton()
 
     function createCover() {
         const box = cover.visuals.box("@style fill:#000000AA")
@@ -58,6 +59,20 @@ export function run(div: HTMLDivElement) {
         const circleMask = cover.mask.circle("black")
         Reactive.do([handle,lensRadius],()=>{
             Circles.circleAt(handle,lensRadius,circleMask)
+        })
+    }
+
+    // A box with a label; each click animates the radius to the next value
+    function createRadiusButton() {
+        const button = controls.visuals.box("button", [10, 20], [150, 44])
+        const label = controls.text.labelAt("", Boxes.center(button), "button-label")
+        let index = 0
+        const show = () => label.value = `Radius: ${radii[index]} px`
+        show()
+        Svg.get(button).addEventListener("click", () => {
+            index = (index + 1) % radii.length
+            show()
+            Animate.real.eased(lensRadius, radii[index], 1000)
         })
     }
 

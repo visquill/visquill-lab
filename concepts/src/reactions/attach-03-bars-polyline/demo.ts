@@ -22,7 +22,6 @@ const barHeights = [80, 130, 65, 155, 95, 140, 70]
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-attach-bars-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     const instructions = canvas.text.label(
         "Drag any handle to reshape the polyline",

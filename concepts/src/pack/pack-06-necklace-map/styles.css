@@ -1,0 +1,64 @@
+/* demos-pack-necklace-map-<class> */
+
+.demos-pack-necklace-map-necklace { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1px; }
+
+.demos-pack-necklace-map-island { fill: #e2e8f0; stroke: #64748b; stroke-width: 1px; }
+.demos-pack-necklace-map-island.demos-pack-necklace-map-active { fill: #fcd34d; stroke: #b45309; }
+
+.demos-pack-necklace-map-symbol { fill: #4f46e5; fill-opacity: 0.85; stroke: #fff; stroke-width: 1px; }
+.demos-pack-necklace-map-symbol.demos-pack-necklace-map-active { fill: #f59e0b; fill-opacity: 1; }
+
+.demos-pack-necklace-map-leader { stroke: #b45309; stroke-width: 1.5px; stroke-dasharray: 4 3; opacity: 0; pointer-events: none; }
+.demos-pack-necklace-map-leader.demos-pack-necklace-map-active { opacity: 1; }
+
+.demos-pack-necklace-map-info {
+    fill: #334155;
+    font-size: 14px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-pack-necklace-map-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-pack-necklace-map-button:hover { fill: #f1f5f9; }
+.demos-pack-necklace-map-button.demos-pack-necklace-map-selected { fill: #e0e7ff; stroke: #4f46e5; }
+
+.demos-pack-necklace-map-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-pack-necklace-map-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-pack-necklace-map-year {
+    fill: #1e293b;
+    font-size: 32px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: end;
+    dominant-baseline: central;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    user-select: none;
+}

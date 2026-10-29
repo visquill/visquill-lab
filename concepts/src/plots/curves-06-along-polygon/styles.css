@@ -1,0 +1,123 @@
+/* demos-curve-island-<class> */
+
+/* ── Island ─────────────────────────────────────────────────────────────── */
+
+.demos-curve-island-island {
+    fill: #f1ece0;
+    stroke: #78716c;
+    stroke-width: 1.5px;
+    stroke-linejoin: round;
+}
+
+.demos-curve-island-control {
+    fill: none;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    stroke-dasharray: 4, 4;
+}
+
+.demos-curve-island-island-handle {
+    fill: #94a3b8;
+    stroke: #fff;
+    stroke-width: 2px;
+    r: 7px;
+    cursor: grab;
+}
+
+.demos-curve-island-island-handle:hover {
+    opacity: 0.8;
+}
+
+/* ── Filled area ────────────────────────────────────────────────────────── */
+
+.demos-curve-island-curve-fill {
+    fill: #6366f130;
+    stroke: none;
+}
+
+/* ── Curve outline ──────────────────────────────────────────────────────── */
+
+.demos-curve-island-curve-outline {
+    fill: none;
+    stroke: #6366f1;
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ── Where the ratio starts and wraps ───────────────────────────────── */
+
+.demos-curve-island-start-tick {
+    stroke: #64748b;
+    stroke-width: 1.5px;
+    stroke-dasharray: 4, 3;
+}
+
+.demos-curve-island-start-label {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ── Labels ─────────────────────────────────────────────────────────────── */
+
+.demos-curve-island-instructions {
+    fill: #94a3b8;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+/* ── Side buttons ───────────────────────────────────────────────────────── */
+
+.demos-curve-island-row-title {
+    fill: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-curve-island-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-curve-island-button:hover { fill: #f1f5f9; }
+
+.demos-curve-island-button.demos-curve-island-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-curve-island-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-curve-island-button-label.demos-curve-island-active { fill: #fff; }
+
+.demos-curve-island-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

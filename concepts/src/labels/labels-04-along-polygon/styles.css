@@ -1,0 +1,68 @@
+/* demos-labels-along-polygon-<class> */
+
+.demos-labels-along-polygon-label {
+    fill: #1e293b;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-labels-along-polygon-region { fill: #eef2ff; stroke: #4f46e5; stroke-width: 2px; stroke-linejoin: round; }
+
+.demos-labels-along-polygon-handle {
+    fill: #4f46e5;
+    stroke: #fff;
+    stroke-width: 2px;
+    r: 9px;
+    cursor: grab;
+}
+
+.demos-labels-along-polygon-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-labels-along-polygon-row-title {
+    fill: #64748b;
+    font-size: 13px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-labels-along-polygon-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-labels-along-polygon-button:hover { fill: #f1f5f9; }
+
+.demos-labels-along-polygon-button.demos-labels-along-polygon-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-labels-along-polygon-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-labels-along-polygon-button-label.demos-labels-along-polygon-active { fill: #fff; }

@@ -1,0 +1,64 @@
+/* demos-trace-<class> */
+
+.demos-trace-route {
+    fill: none;
+    stroke: #cbd5e1;
+    stroke-width: 2px;
+    stroke-dasharray: 4 6;
+}
+
+.demos-trace-line {
+    fill: none;
+    stroke: #4f46e5;
+    stroke-width: 6px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.demos-trace-code {
+    fill: #1e293b;
+    font-size: 14px;
+    font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-trace-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-trace-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-trace-button:hover { fill: #f1f5f9; }
+
+.demos-trace-button.demos-trace-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-trace-button-label {
+    fill: #1e293b;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-trace-button-label.demos-trace-active { fill: #fff; }

@@ -1,9 +1,8 @@
 /* demos-polyline-windowing-<class> */
 
-/* ── Prefix and suffix — dimmed portions outside the window ─────────────── */
+/* ── The whole line, dimmed ─────────────────────────────────────────────── */
 
-.demos-polyline-windowing-seg-prefix,
-.demos-polyline-windowing-seg-suffix {
+.demos-polyline-windowing-line {
     fill: none;
     stroke: #cbd5e1;
     stroke-width: 2.5px;
@@ -11,9 +10,9 @@
     stroke-linejoin: round;
 }
 
-/* ── Slice — the highlighted windowed segment ───────────────────────────── */
+/* ── Parts inside the window, highlighted ────────────────────────────────── */
 
-.demos-polyline-windowing-seg-slice {
+.demos-polyline-windowing-part {
     fill: none;
     stroke: #6366f1;
     stroke-width: 3.5px;

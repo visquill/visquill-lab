@@ -1,43 +1,36 @@
 # Curve Along Baseline
 
-Plot data for the visible part of a route along a baseline that is derived from that part.
+Plot data for the visible stretch of a route, beside a baseline that is derived from that stretch.
 
 ## How it works
 
-The window cuts a slice out of the route. Its convex hull, pushed out by `OFFSET`, gives an outline around the slice. `Polygons.slice` keeps the part of that outline between the two ends of the slice; that is the baseline.
+`Polylines.clipToBox` finds the stretch inside the window, from the first entry to the last exit. `Offsets.besideRoute` builds the baseline beside it (see `geometry/polylines-09-convex-hull`):
 
 ```ts
-const hull       = ConvexHulls.topStart(slice);
-const offsetHull = Offsets.polygon(hull, OFFSET, true, 1);
-// …
-Polygons.slice(offsetHull, pos1, pos2, baseline);
+Polylines.slice(polyline, from, to, stretch);
+Offsets.besideRoute(stretch, OFFSET, left, CORNER_POINTS, baseline);
 ```
 
-Each data point has a distance along the route. For the visible points, that distance is mapped to the same fraction of the baseline length. `Polylines.pinsAtDistances` gives a pin there, and `Pins.rotateLeft` plus `Pins.moveForward` step sideways by the value.
+Each data point has a ratio along the route. The stretch and the baseline both run from the stretch's start to its end, so a ratio along the stretch is used as the same ratio along the baseline:
 
 ```ts
-const pins = Polylines.pinsAtDistances(baseline, baselineDists);
+const ratios = visible.map(d => (d.pos - from) / (to - from));
+const values = visible.map(d => d.value);
 
-const curvePoints = pins.map((pin, i) => {
-    const displaced = Pins.moveForward(Pins.rotateLeft(pin), visible[i].value);
-    return { x: displaced.x, y: displaced.y };
-});
+Curves.alongPolylineAtRatios(baseline, ratios, values, left, curveOutline);
+Curves.filledAlongPolylineAtRatios(baseline, ratios, values, left, curveFill);
 ```
 
-The filled area is the reversed curve joined to the baseline with `Polylines.concatenate`.
+The first call draws the outline, the second the band between it and the baseline. The same `left` that built the baseline puts the curve on its outer side, so the curve always points away from the route.
 
 ## API
 
-- `ConvexHulls.topStart`, `Offsets.polygon`, `Polygons.slice`: the baseline
-- `Polylines.pinsAtDistances`: pins on the baseline
-- `Pins.rotateLeft`, `Pins.moveForward`: step sideways by the value
-- `Polylines.concatenate`, `Polylines.toReversedPolyline`: the filled area
-
-## Notes
-
-Finding where the route enters and leaves the window uses a helper from `utils/geometry`.
+- `Polylines.clipToBox`, `Polylines.slice`: the visible stretch
+- `Offsets.besideRoute`: the baseline beside it
+- `Curves.alongPolylineAtRatios`: the curve at ratios along the baseline
+- `Curves.filledAlongPolylineAtRatios`: the band down to the baseline
 
 ## See also
 
-- `geometry/polylines-08-windowing`
+- `geometry/polylines-09-convex-hull`
 - `plots/curves-04-filled-curve`

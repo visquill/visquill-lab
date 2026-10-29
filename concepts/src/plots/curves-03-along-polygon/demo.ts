@@ -47,7 +47,6 @@ const values = Array.from({ length: valueCount }, (_, i) => ({
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-curves-polygon-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── Instruction label ─────────────────────────────────────────────
     const instructions = canvas.text.label(

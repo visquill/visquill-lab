@@ -1,0 +1,50 @@
+/* demos-separate-dorling-<class> */
+
+.demos-separate-dorling-outline { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1px; }
+
+.demos-separate-dorling-region-0 { fill: #4f46e5; fill-opacity: 0.8; stroke: #fff; stroke-width: 0.5px; }
+.demos-separate-dorling-region-1 { fill: #0d9488; fill-opacity: 0.8; stroke: #fff; stroke-width: 0.5px; }
+.demos-separate-dorling-region-2 { fill: #f59e0b; fill-opacity: 0.85; stroke: #fff; stroke-width: 0.5px; }
+.demos-separate-dorling-region-3 { fill: #db2777; fill-opacity: 0.75; stroke: #fff; stroke-width: 0.5px; }
+
+.demos-separate-dorling-year {
+    fill: #1e293b;
+    font-size: 32px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: end;
+    dominant-baseline: central;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-dorling-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-separate-dorling-button:hover { fill: #f1f5f9; }
+
+.demos-separate-dorling-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-dorling-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

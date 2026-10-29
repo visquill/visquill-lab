@@ -1,0 +1,76 @@
+/* demos-separate-peak-labels-<class> */
+
+.demos-separate-peak-labels-terrain { fill: #e2e8f0; stroke: #64748b; stroke-width: 1.5px; stroke-linejoin: round; }
+.demos-separate-peak-labels-summit  { fill: #1e293b; }
+.demos-separate-peak-labels-leader  { fill: none; stroke: #94a3b8; stroke-width: 1px; }
+
+.demos-separate-peak-labels-label-line { stroke: #cbd5e1; stroke-width: 1px; }
+.demos-separate-peak-labels-footprint  { fill: #4f46e5; fill-opacity: 0.25; stroke: none; }
+
+.demos-separate-peak-labels-label {
+    fill: #1e293b;
+    font-size: 18px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-peak-labels-dial { fill: none; stroke: #e2e8f0; stroke-width: 1px; stroke-dasharray: 4 4; }
+.demos-separate-peak-labels-ray  { stroke: #4f46e5; stroke-width: 2px; }
+
+.demos-separate-peak-labels-handle {
+    fill: #4f46e5;
+    stroke: #fff;
+    stroke-width: 2px;
+    r: 8px;
+    cursor: grab;
+}
+
+.demos-separate-peak-labels-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-peak-labels-row-title {
+    fill: #64748b;
+    font-size: 13px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-peak-labels-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-separate-peak-labels-button:hover { fill: #f1f5f9; }
+
+.demos-separate-peak-labels-button.demos-separate-peak-labels-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-separate-peak-labels-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-peak-labels-button-label.demos-separate-peak-labels-active { fill: #fff; }

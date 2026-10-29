@@ -45,3 +45,34 @@
 .demos-animations-radar-charts-chart-handle:active {
     cursor: grabbing;
 }
+
+/* ─── Buttons ────────────────────────────────────────────────────────── */
+
+.demos-animations-radar-charts-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-animations-radar-charts-button:hover { fill: #f1f5f9; }
+
+.demos-animations-radar-charts-button-label {
+    fill: #1e293b;
+    font-size: 13px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-animations-radar-charts-note {
+    fill: #94a3b8;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

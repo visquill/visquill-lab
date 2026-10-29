@@ -1,0 +1,88 @@
+/* demos-pack-zoom-<class> */
+
+.demos-pack-zoom-rim { fill: none; stroke: #e2e8f0; stroke-width: 1px; }
+
+/* The shop's outline: click it to zoom out. */
+.demos-pack-zoom-shop { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1px; cursor: zoom-out; }
+
+/* A department's outline: click it to zoom in. */
+.demos-pack-zoom-outline {
+    fill: #fff;
+    stroke: #94a3b8;
+    stroke-width: 1.5px;
+    stroke-dasharray: 5 4;
+    vector-effect: non-scaling-stroke;
+    cursor: zoom-in;
+}
+
+.demos-pack-zoom-bubble-0 { fill: #4f46e5; fill-opacity: 0.8; }
+.demos-pack-zoom-bubble-1 { fill: #0d9488; fill-opacity: 0.8; }
+.demos-pack-zoom-bubble-2 { fill: #f59e0b; fill-opacity: 0.85; }
+.demos-pack-zoom-bubble-3 { fill: #94a3b8; fill-opacity: 0.85; }
+.demos-pack-zoom-bubble-4 { fill: #db2777; fill-opacity: 0.75; }
+.demos-pack-zoom-bubble-5 { fill: #0284c7; fill-opacity: 0.8; }
+.demos-pack-zoom-bubble-6 { fill: #9333ea; fill-opacity: 0.75; }
+.demos-pack-zoom-bubble-7 { fill: #ea580c; fill-opacity: 0.8; }
+.demos-pack-zoom-bubble-8 { fill: #475569; fill-opacity: 0.8; }
+.demos-pack-zoom-bubble-0, .demos-pack-zoom-bubble-1, .demos-pack-zoom-bubble-2,
+.demos-pack-zoom-bubble-3, .demos-pack-zoom-bubble-4, .demos-pack-zoom-bubble-5,
+.demos-pack-zoom-bubble-6, .demos-pack-zoom-bubble-7, .demos-pack-zoom-bubble-8 {
+    stroke: #fff;
+    stroke-width: 0.5px;
+    cursor: zoom-in;
+}
+
+.demos-pack-zoom-hidden { display: none; }
+
+.demos-pack-zoom-name {
+    fill: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Product name and sales inside a bubble; world units, readable when zoomed in. */
+.demos-pack-zoom-product {
+    fill: #fff;
+    font-size: 5px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-pack-zoom-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-pack-zoom-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-pack-zoom-button:hover { fill: #f1f5f9; }
+
+.demos-pack-zoom-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

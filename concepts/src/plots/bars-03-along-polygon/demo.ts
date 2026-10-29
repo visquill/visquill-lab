@@ -36,7 +36,6 @@ const values = [55, 80, 45, 90, 60, 75].map(v => ({ value: v }))
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-bars-polygon-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── Instruction label ─────────────────────────────────────────────
     const instructions = canvas.text.label(

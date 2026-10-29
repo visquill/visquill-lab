@@ -1,0 +1,56 @@
+/* demos-pack-necklace-arc-<class> */
+
+.demos-pack-necklace-arc-necklace { fill: none; stroke: #93c5fd; stroke-width: 2px; }
+
+/* The arc's ends */
+.demos-pack-necklace-arc-end-handle { fill: #94a3b8; stroke: #fff; stroke-width: 2px; r: 7px; cursor: grab; }
+.demos-pack-necklace-arc-end-handle:hover { opacity: 0.8; }
+
+.demos-pack-necklace-arc-island { fill: #e2e8f0; stroke: #64748b; stroke-width: 1px; }
+.demos-pack-necklace-arc-island.demos-pack-necklace-arc-active { fill: #fcd34d; stroke: #b45309; }
+
+.demos-pack-necklace-arc-symbol { fill: #4f46e5; fill-opacity: 0.85; stroke: #fff; stroke-width: 1px; }
+.demos-pack-necklace-arc-symbol.demos-pack-necklace-arc-active { fill: #f59e0b; fill-opacity: 1; }
+
+.demos-pack-necklace-arc-leader { stroke: #b45309; stroke-width: 1.5px; stroke-dasharray: 4 3; opacity: 0; pointer-events: none; }
+.demos-pack-necklace-arc-leader.demos-pack-necklace-arc-active { opacity: 1; }
+
+.demos-pack-necklace-arc-info {
+    fill: #334155;
+    font-size: 14px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-pack-necklace-arc-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-pack-necklace-arc-button:hover { fill: #f1f5f9; }
+.demos-pack-necklace-arc-button.demos-pack-necklace-arc-selected { fill: #e0e7ff; stroke: #4f46e5; }
+
+.demos-pack-necklace-arc-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-pack-necklace-arc-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

@@ -1,0 +1,23 @@
+/* demos-pack-growing-<class> */
+
+.demos-pack-growing-bubble-0 { fill: #4f46e5; fill-opacity: 0.8; stroke: #fff; stroke-width: 0.5px; }
+.demos-pack-growing-bubble-1 { fill: #f59e0b; fill-opacity: 0.85; stroke: #fff; stroke-width: 0.5px; }
+.demos-pack-growing-bubble-2 { fill: #0d9488; fill-opacity: 0.8; stroke: #fff; stroke-width: 0.5px; }
+
+.demos-pack-growing-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-pack-growing-counter {
+    fill: #64748b;
+    font-size: 13px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    pointer-events: none;
+    user-select: none;
+}

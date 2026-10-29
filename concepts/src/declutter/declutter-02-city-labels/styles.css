@@ -1,0 +1,49 @@
+/* demos-declutter-city-labels-<class> */
+
+.demos-declutter-city-labels-dot         { fill: #4f46e5; stroke: #fff; stroke-width: 1px; }
+.demos-declutter-city-labels-capital-dot { fill: #1e1b4b; stroke: #fff; stroke-width: 1.5px; }
+
+/* The panel with the instructions, zoom and source. */
+.demos-declutter-city-labels-panel { fill: #fff; fill-opacity: 0.92; stroke: #cbd5e1; stroke-width: 1px; rx: 4px; }
+
+/* A white halo keeps the labels readable on the map. */
+.demos-declutter-city-labels-label,
+.demos-declutter-city-labels-capital {
+    fill: #1e293b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    stroke: #fff;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    pointer-events: none;
+    user-select: none;
+    transition: opacity 150ms;
+}
+
+.demos-declutter-city-labels-capital { font-weight: 700; }
+
+.demos-declutter-city-labels-hidden { opacity: 0; }
+
+.demos-declutter-city-labels-instructions {
+    fill: #475569;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-declutter-city-labels-zoom,
+.demos-declutter-city-labels-source {
+    fill: #475569;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-declutter-city-labels-zoom { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 13px; }

@@ -1,0 +1,75 @@
+/* demos-separate-sized-beeswarm-<class> */
+
+.demos-separate-sized-beeswarm-axis { stroke: #64748b; stroke-width: 1.5px; }
+
+.demos-separate-sized-beeswarm-end-label {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-sized-beeswarm-circle { fill: #4f46e5; fill-opacity: 0.8; stroke: #fff; stroke-width: 0.5px; cursor: grab; }
+.demos-separate-sized-beeswarm-circle:hover { fill-opacity: 1; }
+
+/* The drag handle is invisible: the circles are what the user grabs. */
+.demos-separate-sized-beeswarm-drag { visibility: hidden; }
+
+.demos-separate-sized-beeswarm-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-sized-beeswarm-row-title {
+    fill: #64748b;
+    font-size: 13px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-sized-beeswarm-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-separate-sized-beeswarm-button:hover { fill: #f1f5f9; }
+
+.demos-separate-sized-beeswarm-button.demos-separate-sized-beeswarm-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-separate-sized-beeswarm-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-sized-beeswarm-button-label.demos-separate-sized-beeswarm-active { fill: #fff; }
+
+.demos-separate-sized-beeswarm-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

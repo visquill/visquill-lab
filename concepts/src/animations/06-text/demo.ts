@@ -1,8 +1,7 @@
 //@name Text Animation
 //@category Animations
 
-import {Animate, Reactive, RvgTextDurationMode, Svg, VisQuill} from "@visquill/visquill-gdk"
-import {Controls} from "@visquill/visquill-blueprints";
+import {Animate, Boxes, Reactive, RvgTextDurationMode, Svg, VisQuill} from "@visquill/visquill-gdk"
 import './styles.css'
 
 // ─── Configuration ──────────────────────────────────────────────────────────
@@ -23,7 +22,6 @@ const strings = [
 export function run(div: HTMLDivElement) {
     const rvg = VisQuill.create(div, "demos-")
     const canvas = rvg.layer("animations-text-")
-    const controls = rvg.layer("controls-")
 
     // ─── Build ──────────────────────────────────────────────────────────────
 
@@ -43,9 +41,10 @@ export function run(div: HTMLDivElement) {
     }, false)
 
 
-    // Button to trigger text sequence animation
-    const stringButton = Controls.button(controls, {bottomLeft: {x: 20, y: 40}, label:{text:"Start"}, width:100, height:20})
-    Svg.get(stringButton.frame).addEventListener("click", () => {
+    // Button to trigger text sequence animation: a box with a label on it
+    const button = canvas.visuals.box("button", [20, 20], [120, 46])
+    canvas.text.labelAt("Start", Boxes.center(button), "button-label")
+    Svg.get(button).addEventListener("click", () => {
         currentIndex.value = 0
     })
 

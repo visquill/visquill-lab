@@ -34,8 +34,6 @@ export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-shapes-boundingbox-")
     const canvas = rvg.canvas
 
-    canvas.handles.defaultZIndex = 1
-
     // ─── Instruction label ────────────────────────────────────────────
     const instructions = canvas.text.label(
         "Drag any shape · Individual boxes update · Collective box encloses all",

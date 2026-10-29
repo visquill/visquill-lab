@@ -27,7 +27,6 @@ const set2Positions: [number, number][] = [
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-match-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── Instruction label ────────────────────────────────────────────
     const instructions = canvas.text.label(

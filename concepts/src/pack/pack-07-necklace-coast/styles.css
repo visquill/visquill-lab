@@ -1,0 +1,40 @@
+/* demos-pack-necklace-coast-<class> */
+
+.demos-pack-necklace-coast-sea  { fill: #eff6ff; stroke: none; }
+.demos-pack-necklace-coast-land { fill: #e2e8f0; stroke: #64748b; stroke-width: 1px; }
+.demos-pack-necklace-coast-necklace { fill: none; stroke: #93c5fd; stroke-width: 1.5px; stroke-dasharray: 5 4; }
+
+.demos-pack-necklace-coast-handle {
+    fill: #fff;
+    stroke: #1e293b;
+    stroke-width: 2px;
+    r: 8px;
+    cursor: grab;
+}
+
+.demos-pack-necklace-coast-town { fill: #334155; stroke: #fff; stroke-width: 1px; }
+.demos-pack-necklace-coast-town.demos-pack-necklace-coast-active { fill: #f59e0b; stroke: #b45309; }
+
+.demos-pack-necklace-coast-symbol { fill: #4f46e5; fill-opacity: 0.85; stroke: #fff; stroke-width: 1px; }
+.demos-pack-necklace-coast-symbol.demos-pack-necklace-coast-active { fill: #f59e0b; fill-opacity: 1; }
+
+.demos-pack-necklace-coast-leader { stroke: #b45309; stroke-width: 1.5px; stroke-dasharray: 4 3; opacity: 0; pointer-events: none; }
+.demos-pack-necklace-coast-leader.demos-pack-necklace-coast-active { opacity: 1; }
+
+.demos-pack-necklace-coast-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-pack-necklace-coast-info {
+    fill: #334155;
+    font-size: 14px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    pointer-events: none;
+    user-select: none;
+}

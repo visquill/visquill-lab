@@ -1,0 +1,43 @@
+/* demos-grids-fit-<class> */
+
+.demos-grids-fit-box {
+    fill: none;
+    stroke: #94a3b8;
+    stroke-width: 1px;
+    stroke-dasharray: 4, 3;
+}
+
+.demos-grids-fit-cell-row-0 { fill: #c7d2fe; stroke: #fff; stroke-width: 3px; }
+.demos-grids-fit-cell-row-1 { fill: #eef2ff; stroke: #fff; stroke-width: 3px; }
+.demos-grids-fit-cell-row-2 { fill: #e0e7ff; stroke: #fff; stroke-width: 3px; }
+
+.demos-grids-fit-column-rule,
+.demos-grids-fit-size,
+.demos-grids-fit-row-rule {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-grids-fit-column-rule { fill: #1e293b; font-size: 12px; font-weight: 600; text-anchor: middle; }
+.demos-grids-fit-size        { fill: #4f46e5; font-size: 15px; font-weight: 700; text-anchor: middle; }
+.demos-grids-fit-row-rule    { fill: #64748b; font-size: 12px; text-anchor: end; }
+
+.demos-grids-fit-corner {
+    fill: #1e293b;
+    stroke: #fff;
+    stroke-width: 3px;
+    r: 10px;
+    cursor: nwse-resize;
+}
+
+.demos-grids-fit-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}

@@ -1,0 +1,75 @@
+/* demos-separate-within-frame-<class> */
+
+.demos-separate-within-frame-area { fill: #f8fafc; stroke: #1e293b; stroke-width: 1.5px; stroke-dasharray: 4 3; }
+.demos-separate-within-frame-hidden { display: none; }
+
+.demos-separate-within-frame-bubble-a { fill: #4f46e5; fill-opacity: 0.8; stroke: #fff; stroke-width: 0.5px; }
+.demos-separate-within-frame-bubble-b { fill: #f59e0b; fill-opacity: 0.85; stroke: #fff; stroke-width: 0.5px; }
+.demos-separate-within-frame-bubble-c { fill: #0d9488; fill-opacity: 0.8; stroke: #fff; stroke-width: 0.5px; }
+
+/* From each bubble's own position to where it is now. */
+.demos-separate-within-frame-home-line { stroke: #e2e8f0; stroke-width: 1px; }
+
+.demos-separate-within-frame-handle {
+    fill: #fff;
+    stroke: #1e293b;
+    stroke-width: 2px;
+    r: 8px;
+    cursor: grab;
+}
+
+.demos-separate-within-frame-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-within-frame-row-title {
+    fill: #64748b;
+    font-size: 13px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-within-frame-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-separate-within-frame-button:hover { fill: #f1f5f9; }
+
+.demos-separate-within-frame-button.demos-separate-within-frame-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-separate-within-frame-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-within-frame-button-label.demos-separate-within-frame-active { fill: #fff; }
+
+.demos-separate-within-frame-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

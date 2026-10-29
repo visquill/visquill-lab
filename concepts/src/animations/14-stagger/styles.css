@@ -1,0 +1,81 @@
+/* demos-stagger-<class> */
+
+.demos-stagger-value {
+    fill: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-stagger-month,
+.demos-stagger-status,
+.demos-stagger-slider-label {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-stagger-month        { fill: #1e293b; font-size: 12px; text-anchor: middle; }
+.demos-stagger-status       { fill: #1e293b; font-size: 13px; text-anchor: middle; }
+.demos-stagger-slider-label { fill: #1e293b; font-size: 13px; font-weight: 600; text-anchor: middle; }
+
+.demos-stagger-bar { fill: #4f46e5; stroke: #fff; stroke-width: 1.5px; }
+
+.demos-stagger-baseline { stroke: #64748b; stroke-width: 1px; }
+
+.demos-stagger-slider-track {
+    stroke: #cbd5e1;
+    stroke-width: 4px;
+    stroke-linecap: round;
+}
+
+.demos-stagger-slider-handle {
+    fill: #1e293b;
+    stroke: #fff;
+    stroke-width: 2px;
+    r: 9px;
+    cursor: grab;
+}
+
+.demos-stagger-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-stagger-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-stagger-button:hover { fill: #f1f5f9; }
+
+.demos-stagger-button.demos-stagger-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-stagger-button-label {
+    fill: #1e293b;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-stagger-button-label.demos-stagger-active { fill: #fff; }

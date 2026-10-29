@@ -1,0 +1,96 @@
+/* demos-masks-basics-<class> */
+
+/* The masked group: a tinted background with dots in two colours. */
+.demos-masks-basics-background { fill: #eef2ff; }
+.demos-masks-basics-dot-a { fill: #4f46e5; }
+.demos-masks-basics-dot-b { fill: #f59e0b; }
+
+/* Where the regions lie; not masked. */
+.demos-masks-basics-outline {
+    fill: none;
+    stroke: #64748b;
+    stroke-width: 1px;
+    stroke-dasharray: 5 4;
+    pointer-events: none;
+}
+
+.demos-masks-basics-region-name {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    stroke: #fff;
+    stroke-width: 3px;
+    paint-order: stroke;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-masks-basics-handle {
+    fill: #fff;
+    stroke: #1e293b;
+    stroke-width: 2px;
+    r: 8px;
+    cursor: grab;
+}
+
+.demos-masks-basics-instructions {
+    fill: #94a3b8;
+    font-size: 12px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+
+.demos-masks-basics-row-title {
+    fill: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-masks-basics-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-masks-basics-button:hover { fill: #f1f5f9; }
+
+.demos-masks-basics-button.demos-masks-basics-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-masks-basics-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-masks-basics-button-label.demos-masks-basics-active { fill: #fff; }
+
+.demos-masks-basics-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

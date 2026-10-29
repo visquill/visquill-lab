@@ -20,7 +20,6 @@ const buttonH    = 34
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-arcs-construction-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── Instruction label ────────────────────────────────────────────
     const instructions = canvas.text.label(

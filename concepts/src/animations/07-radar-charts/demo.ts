@@ -5,8 +5,7 @@
 // Three charts are placed on the canvas, each bound to a rotating data slice.
 // Clicking the controls cycles through data sets and chart geometry with eased transitions.
 
-import { VisQuill, Animate, Attach, Reactive, type Point } from "@visquill/visquill-gdk"
-import { Controls, Options } from "@visquill/visquill-blueprints"
+import { VisQuill, Animate, Attach, Boxes, Reactive, Svg, type Point, type RvgGroup } from "@visquill/visquill-gdk"
 import { createRadarChart, type RadarChart } from "./radar"
 import './styles.css'
 
@@ -27,24 +26,23 @@ const LOCATIONS: Point[] = [
     { x: 580, y: 580 },
 ]
 
-// ─── Controls configuration ────────────────────────────────────────────────────
+// ─── Buttons: each click moves on to the next value of its list ──────────────
 
-const dataOptions    = new Options.Integers({ values: blocks.map((_, i) => i), title: "Data" })
-const radiusOptions  = new Options.Pixels({ values: [20, 50, 100, 0],        title: "Inner Rim", animationTime: 1000 })
-const lengthOptions  = new Options.Pixels({ values: [150, 200, 50, 100],     title: "Rays",   animationTime: 1000 })
+const radii   = [20, 50, 100, 0]
+const lengths = [150, 200, 50, 100]
+const BUTTON  = { x: 10, y: 20, width: 140, height: 24, gap: 8 }
 
 // ─── Entry point ───────────────────────────────────────────────────────────────
 
 export function run(div: HTMLDivElement) {
     const rvg      = VisQuill.create(div, "demos-")
     const canvas   = rvg.layer("animations-radar-charts-")
-    const controls = rvg.layer("controls-")
 
     // ── Reactive state ────────────────────────────────────────────────────────
 
     const dataIndex   = canvas.values.real(0)
-    const innerRadius = radiusOptions.bind(canvas.values.real(20))
-    const rayLength   = lengthOptions.bind(canvas.values.real(150))
+    const innerRadius = canvas.values.real(radii[0])
+    const rayLength   = canvas.values.real(lengths[0])
 
     // ── Chart nodes ───────────────────────────────────────────────────────────
 
@@ -86,14 +84,36 @@ export function run(div: HTMLDivElement) {
         )
     })
 
-    // ── Controls panel ────────────────────────────────────────────────────────
+    // ── Buttons ───────────────────────────────────────────────────────────────
 
-    // Bind the dataOptions control manually so clicks advance dataIndex
-    dataOptions.bind(dataIndex)
+    // The data index jumps; radius and ray length are animated to their next value
+    cycleButton(canvas, 0, "Data", blocks.map((_, i) => i), "",
+        i => dataIndex.value = i)
+    cycleButton(canvas, 1, "Inner rim", radii, " px",
+        r => Animate.real.eased(innerRadius, r, 1000))
+    cycleButton(canvas, 2, "Rays", lengths, " px",
+        l => Animate.real.eased(rayLength, l, 1000))
 
-    Controls.optionsPanel(controls, {
-        anchor:  { x: 10, y: 40 },
-        entries: [dataOptions, radiusOptions, lengthOptions],
+    const top = BUTTON.y + 3 * (BUTTON.height + BUTTON.gap) + 10
+    canvas.text.labelAt("Click a button for its next value · drag a chart to move it", [BUTTON.x, top], "note")
+}
+
+// ─── Button ───────────────────────────────────────────────────────────────────
+
+// A box with a label "<title>: <value>". A click shows the next value of the list
+// and passes it to onChange.
+function cycleButton(group: RvgGroup, row: number, title: string, values: number[], unit: string,
+                     onChange: (value: number) => void): void {
+    const top    = BUTTON.y + row * (BUTTON.height + BUTTON.gap)
+    const box    = group.visuals.box("button", [BUTTON.x, top], [BUTTON.x + BUTTON.width, top + BUTTON.height])
+    const label  = group.text.labelAt("", Boxes.center(box), "button-label")
+    let index = 0
+    const show = () => label.value = `${title}: ${values[index]}${unit}`
+    show()
+    Svg.get(box).addEventListener("click", () => {
+        index = (index + 1) % values.length
+        show()
+        onChange(values[index])
     })
 }
 

@@ -37,7 +37,6 @@ const trackY      = 480           // y of the slider track
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-reactive-chains-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── Instruction label ────────────────────────────────────────────
     const instructions = canvas.text.label(

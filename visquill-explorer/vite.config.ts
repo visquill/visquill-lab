@@ -2,9 +2,18 @@ import { defineConfig } from 'vite'
 import { demoScannerPlugin } from './plugins/vite-plugin-demo-scanner'
 import { demoBundlerPlugin } from './plugins/vite-plugin-demo-bundler'
 import path from 'path'
+import { thirdPartyList } from './plugins/vite-plugin-third-party'
+
+// third-party.json in dist for visquill.com's open-source notices; the fonts come in as CSS (src/explorer.ts)
+const thirdParty = thirdPartyList({
+  outFile: path.resolve(__dirname, 'dist/third-party.json'),
+  packageDir: __dirname,
+  cssPackages: ['@fontsource-variable/fraunces', '@fontsource-variable/inter', '@fontsource-variable/jetbrains-mono'],
+})
 
 export default defineConfig({
   plugins: [
+    thirdParty.plugin('app'),
     demoScannerPlugin({
       demosDir: path.resolve(__dirname, '../concepts/src'),
       exclude: ['node_modules'],
@@ -27,7 +36,8 @@ export default defineConfig({
         { demosDir: path.resolve(__dirname, '../blueprints/src'), outDir: 'dist/blueprints' },
         { demosDir: path.resolve(__dirname, '../home-screen/src'), outDir: 'dist/home' },
       ],
-      exclude: ['node_modules']
+      exclude: ['node_modules'],
+      plugins: [thirdParty.plugin('demos')],
     })
   ],
 

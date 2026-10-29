@@ -18,7 +18,6 @@ const sliderY    = 80
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-attach-point-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     const instructions = canvas.text.label(
         "Drag shapes or sliders — attached points follow reactively",

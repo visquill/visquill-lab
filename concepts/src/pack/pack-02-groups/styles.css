@@ -1,0 +1,84 @@
+/* demos-pack-groups-<class> */
+
+.demos-pack-groups-outline { fill: none; stroke: #94a3b8; stroke-width: 1.5px; stroke-dasharray: 5 4; }
+
+
+
+
+.demos-pack-groups-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-pack-groups-row-title {
+    fill: #64748b;
+    font-size: 13px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-pack-groups-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-pack-groups-button:hover { fill: #f1f5f9; }
+
+.demos-pack-groups-button.demos-pack-groups-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-pack-groups-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-pack-groups-button-label.demos-pack-groups-active { fill: #fff; }
+
+.demos-pack-groups-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-pack-groups-bubble-0 { fill: #4f46e5; fill-opacity: 0.8; stroke: #fff; stroke-width: 0.5px; }
+.demos-pack-groups-bubble-1 { fill: #0d9488; fill-opacity: 0.8; stroke: #fff; stroke-width: 0.5px; }
+.demos-pack-groups-bubble-2 { fill: #f59e0b; fill-opacity: 0.85; stroke: #fff; stroke-width: 0.5px; }
+.demos-pack-groups-bubble-3 { fill: #94a3b8; fill-opacity: 0.85; stroke: #fff; stroke-width: 0.5px; }
+.demos-pack-groups-bubble-4 { fill: #db2777; fill-opacity: 0.75; stroke: #fff; stroke-width: 0.5px; }
+.demos-pack-groups-bubble-5 { fill: #0284c7; fill-opacity: 0.8; stroke: #fff; stroke-width: 0.5px; }
+.demos-pack-groups-bubble-6 { fill: #9333ea; fill-opacity: 0.75; stroke: #fff; stroke-width: 0.5px; }
+.demos-pack-groups-bubble-7 { fill: #ea580c; fill-opacity: 0.8; stroke: #fff; stroke-width: 0.5px; }
+.demos-pack-groups-bubble-8 { fill: #475569; fill-opacity: 0.8; stroke: #fff; stroke-width: 0.5px; }
+
+.demos-pack-groups-hidden { display: none; }
+
+.demos-pack-groups-name {
+    fill: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}

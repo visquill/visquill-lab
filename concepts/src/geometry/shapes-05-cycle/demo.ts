@@ -52,8 +52,6 @@ export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-shapes-cycleby-")
     const canvas = rvg.canvas
 
-    canvas.handles.defaultZIndex = 1
-
     // ─── Instruction label ────────────────────────────────────────────
     const instructions = canvas.text.label(
         "Drag the slider to shift the starting vertex",

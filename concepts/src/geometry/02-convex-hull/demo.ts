@@ -17,7 +17,6 @@ export function run(div: HTMLDivElement) {
     const rvg = VisQuill.create(div, "demos-geometry-convex-hull-");
     const canvas = rvg.canvas.layer();
     const controls = rvg.canvas.layer();
-    controls.handles.defaultZIndex=1
 
     // ─── Create Handles ──────────────────────────────────────────────────────
 

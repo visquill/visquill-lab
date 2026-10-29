@@ -1,57 +1,51 @@
 // @name Easing
 // @category Animations
 
-import {VisQuill, Svg, Animate, Attach, Rectangles, EasingFunctions} from "@visquill/visquill-gdk";
-import {Controls, Options} from "@visquill/visquill-blueprints";
+// The same move with eight easing functions: each dot travels back and forth
+// along its lane, and every move starts the next one when it is done. The
+// lanes sit in a layer whose anchor follows the centre of the frame.
+
+import {VisQuill, Reactive, Vectors, Animate, EasingFunctions} from "@visquill/visquill-gdk";
 import './styles.css';
 
-// Configuration
+// ─── Layout (in the layer: 0, 0 is the centre of the frame) ───────────────
+const laneStart = -150
+const laneEnd   = 250
+const laneGap   = 50
+const duration  = 1600
 
-const easingFunctions = [
-    {name: "linear", fn: EasingFunctions.linear, color: "linear"},
-    {name: "easeOutCubic", fn: EasingFunctions.easeOutCubic, color: "out-cubic"},
-    {name: "easeInCubic", fn: EasingFunctions.easeInCubic, color: "in-cubic"},
-    {name: "easeInOutCubic", fn: EasingFunctions.easeInOutCubic, color: "in-out-cubic"},
-    {name: "easeOutSine", fn: EasingFunctions.easeOutSine, color: "out-sine"},
-    {name: "easeInSine", fn: EasingFunctions.easeInSine, color: "in-sine"},
-    {name: "easeInOutSine", fn: EasingFunctions.easeInOutSine, color: "in-out-sine"},
-    {name: "easeOutBack", fn: EasingFunctions.easeOutBack, color: "out-back"},
-];
+const easings = [
+    ["linear", EasingFunctions.linear],
+    ["easeInCubic", EasingFunctions.easeInCubic],
+    ["easeOutCubic", EasingFunctions.easeOutCubic],
+    ["easeInOutCubic", EasingFunctions.easeInOutCubic],
+    ["easeInSine", EasingFunctions.easeInSine],
+    ["easeOutSine", EasingFunctions.easeOutSine],
+    ["easeInOutSine", EasingFunctions.easeInOutSine],
+    ["easeOutBack", EasingFunctions.easeOutBack],
+] as const
 
-const values = new Options.Pixels({values: [50, 120, 200, 320, 450], title: "Cubic"});
-
-/**
- * Creates an interactive demonstration of easing functions.
- * Each row displays a rectangle animated with a different easing curve.
- *
- * @param div - Container element for the graphic
- */
 export function run(div: HTMLDivElement) {
-    const rvg = VisQuill.create(div, "demos-");
-    const canvas = rvg.layer("animations-easing-");
-    const controls = rvg.layer("controls-");
-
-    // Build visualization rows
-    easingFunctions.forEach((ease, i) => {
-        const y = 60 + i * 60;
-
-        // Rectangle bar with reactive height
-        const barValue = canvas.values.real(values.current);
-        const bar = canvas.visuals.rectangle(`bar-${ease.color}`);
-        Rectangles.alongSegment([150, y - 20], [150, y], 400, true, bar);
-        Attach.rectangleHeightToValue(bar, barValue);
-
-        // Trigger button for animation
-        const button = Controls.button(controls, {
-            bottomLeft: {x: 20, y: y},
-            label: {text: ease.name},
-            width: 120,
-            height: 20
-        });
-        Svg.get(button.frame).addEventListener("click", () => {
-            const targetValue = values.next();
-            Animate.real.eased(barValue, targetValue, 1000, {easing: ease.fn});
-        });
+    const rvg   = VisQuill.create(div, "demos-easing-")
+    const lanes = rvg.canvas.layer()
+    Reactive.do([rvg.frame], () => {
+        Vectors.copy(rvg.center, lanes.anchor)
     })
-    ;
+
+    easings.forEach(([name, easing], i) => {
+        const y = (i - (easings.length - 1) / 2) * laneGap
+        lanes.visuals.segment("lane", [laneStart, y], [laneEnd, y])
+        lanes.text.labelAt(name, [laneStart - 20, y], "name")
+        const dot = lanes.visuals.point("dot", [laneStart, y])
+
+        // Back and forth: every animation starts the next one when it is done
+        const go = (to: number) => {
+            if (!div.isConnected) return   // the demo is gone: stop
+            Animate.point.eased(dot, [to, y], duration, {
+                easing,
+                onComplete: () => go(to === laneEnd ? laneStart : laneEnd),
+            })
+        }
+        go(laneEnd)
+    })
 }

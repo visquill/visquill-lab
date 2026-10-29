@@ -29,7 +29,6 @@ export function run(div: HTMLDivElement) {
     const rvg = VisQuill.create(div, "demos-geometry-match-separated-");
     const canvas = rvg.canvas.layer();
     const controls = rvg.canvas.layer();
-    controls.handles.defaultZIndex = 1
     const distance = canvas.values.real(50);
 
     // ─── Create Sites and Leaders ─────────────────────────────────────────────

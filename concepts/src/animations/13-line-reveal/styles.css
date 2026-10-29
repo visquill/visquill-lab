@@ -1,0 +1,63 @@
+/* demos-line-reveal-<class> */
+
+.demos-line-reveal-line {
+    fill: none;
+    stroke: #4f46e5;
+    stroke-width: 3px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.demos-line-reveal-dot {
+    fill: #4f46e5;
+    stroke: #fff;
+    stroke-width: 2px;
+}
+
+.demos-line-reveal-axis {
+    stroke: #64748b;
+    stroke-width: 1px;
+}
+
+.demos-line-reveal-gridline {
+    stroke: #e2e8f0;
+    stroke-width: 1px;
+}
+
+.demos-line-reveal-title,
+.demos-line-reveal-credit,
+.demos-line-reveal-value,
+.demos-line-reveal-x-label,
+.demos-line-reveal-y-label {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-line-reveal-title   { fill: #1e293b; font-size: 15px; font-weight: 600; text-anchor: middle; }
+.demos-line-reveal-credit  { fill: #64748b; font-size: 11px; text-anchor: middle; }
+.demos-line-reveal-value   { fill: #1e293b; font-size: 13px; font-weight: 600; text-anchor: middle; }
+.demos-line-reveal-x-label { fill: #64748b; font-size: 12px; text-anchor: middle; }
+.demos-line-reveal-y-label { fill: #64748b; font-size: 12px; text-anchor: end; }
+
+.demos-line-reveal-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-line-reveal-button:hover { fill: #f1f5f9; }
+
+.demos-line-reveal-button-label {
+    fill: #1e293b;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

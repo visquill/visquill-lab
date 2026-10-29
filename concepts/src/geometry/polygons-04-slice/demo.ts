@@ -42,7 +42,6 @@ const initialVertices = Array.from({ length: vertexCount }, (_, i) =>
 export function run(div: HTMLDivElement) {
     const rvg = VisQuill.create(div, "demos-polygon-slice-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── Instruction label ────────────────────────────────────────────
     const instructions = canvas.text.label(

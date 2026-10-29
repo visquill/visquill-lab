@@ -1,0 +1,48 @@
+/* demos-waffle-basics-<class> */
+
+.demos-waffle-basics-cell {
+    fill: #e2e8f0;
+    stroke: #fff;
+    stroke-width: 4px;
+}
+
+.demos-waffle-basics-cell-filled {
+    fill: #6366f1;
+    stroke: #fff;
+    stroke-width: 4px;
+}
+
+.demos-waffle-basics-value-label {
+    fill: #1e293b;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: start;
+    dominant-baseline: hanging;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-waffle-basics-slider-track {
+    stroke: #cbd5e1;
+    stroke-width: 4px;
+    stroke-linecap: round;
+}
+
+.demos-waffle-basics-slider-handle {
+    fill: #1e293b;
+    stroke: #fff;
+    stroke-width: 2px;
+    r: 9px;
+    cursor: grab;
+}
+
+.demos-waffle-basics-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}

@@ -1,0 +1,111 @@
+/* demos-declutter-scatter-zoom-<class> */
+
+.demos-declutter-scatter-zoom-axis { stroke: #94a3b8; stroke-width: 1.5px; }
+
+.demos-declutter-scatter-zoom-year {
+    fill: #64748b;
+    font-size: 11px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* A reading: a circle that fades in and out. */
+.demos-declutter-scatter-zoom-dot {
+    fill: #4f46e5;
+    fill-opacity: 0.8;
+    stroke: #fff;
+    stroke-width: 1px;
+    transition: opacity 150ms;
+}
+
+.demos-declutter-scatter-zoom-value {
+    fill: #64748b;
+    font-size: 11px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: end;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-declutter-scatter-zoom-hidden { opacity: 0; }
+
+.demos-declutter-scatter-zoom-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-declutter-scatter-zoom-data-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-declutter-scatter-zoom-zoom {
+    fill: #64748b;
+    font-size: 13px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    text-anchor: end;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+
+.demos-declutter-scatter-zoom-row-title {
+    fill: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-declutter-scatter-zoom-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-declutter-scatter-zoom-button:hover { fill: #f1f5f9; }
+
+.demos-declutter-scatter-zoom-button.demos-declutter-scatter-zoom-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-declutter-scatter-zoom-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-declutter-scatter-zoom-button-label.demos-declutter-scatter-zoom-active { fill: #fff; }
+
+.demos-declutter-scatter-zoom-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

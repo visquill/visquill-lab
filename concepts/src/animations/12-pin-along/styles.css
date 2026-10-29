@@ -1,0 +1,58 @@
+/* demos-pin-along-<class> */
+
+.demos-pin-along-guide {
+    fill: none;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    stroke-dasharray: 3 5;
+}
+
+.demos-pin-along-route {
+    fill: none;
+    stroke: #94a3b8;
+    stroke-width: 3px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.demos-pin-along-arrow {
+    fill: #4f46e5;
+    stroke: #fff;
+    stroke-width: 1.5px;
+    stroke-linejoin: round;
+}
+
+.demos-pin-along-handle {
+    fill: #fff;
+    stroke: #1e293b;
+    stroke-width: 2px;
+    r: 8px;
+    cursor: grab;
+}
+
+.demos-pin-along-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-pin-along-station {
+    fill: #f1f5f9;
+    stroke: #94a3b8;
+    stroke-width: 2px;
+}
+
+.demos-pin-along-station-name {
+    fill: #1e293b;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

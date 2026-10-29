@@ -1,0 +1,44 @@
+/* demos-masks-above-threshold-<class> */
+
+/* The plain chart. */
+.demos-masks-above-threshold-area { fill: #e0e7ff; }
+.demos-masks-above-threshold-line { fill: none; stroke: #6366f1; stroke-width: 1.5px; }
+
+/* The highlighted copy, shown only above the line. */
+.demos-masks-above-threshold-area-high { fill: #fde68a; }
+.demos-masks-above-threshold-line-high { fill: none; stroke: #d97706; stroke-width: 2px; }
+
+.demos-masks-above-threshold-threshold {
+    stroke: #1e293b;
+    stroke-width: 1.5px;
+    stroke-dasharray: 6 4;
+    pointer-events: none;
+}
+
+.demos-masks-above-threshold-handle {
+    fill: #fff;
+    stroke: #1e293b;
+    stroke-width: 2px;
+    r: 7px;
+    cursor: grab;
+}
+
+.demos-masks-above-threshold-instructions {
+    fill: #94a3b8;
+    font-size: 12px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-masks-above-threshold-readout {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

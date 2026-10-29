@@ -1,0 +1,50 @@
+/* demos-pendulum-wave-<class> */
+
+.demos-pendulum-wave-bar    { stroke: #1e293b; stroke-width: 4px; stroke-linecap: round; }
+.demos-pendulum-wave-string { stroke: #94a3b8; stroke-width: 1.5px; }
+.demos-pendulum-wave-bob    { fill: #4f46e5; stroke: #fff; stroke-width: 2px; }
+
+.demos-pendulum-wave-track    { stroke: #e2e8f0; stroke-width: 4px; stroke-linecap: round; }
+.demos-pendulum-wave-progress { stroke: #f59e0b; stroke-width: 4px; stroke-linecap: round; }
+
+.demos-pendulum-wave-cycle-label {
+    fill: #1e293b;
+    font-size: 13px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-pendulum-wave-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-pendulum-wave-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-pendulum-wave-button:hover { fill: #f1f5f9; }
+
+.demos-pendulum-wave-button-label {
+    fill: #1e293b;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

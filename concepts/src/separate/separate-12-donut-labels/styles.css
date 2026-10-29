@@ -1,0 +1,80 @@
+/* demos-separate-donut-labels-<class> */
+
+.demos-separate-donut-labels-slice-0,
+.demos-separate-donut-labels-slice-1,
+.demos-separate-donut-labels-slice-2,
+.demos-separate-donut-labels-slice-3,
+.demos-separate-donut-labels-slice-4,
+.demos-separate-donut-labels-slice-5 { fill: none; stroke-width: 50px; }
+.demos-separate-donut-labels-slice-0 { stroke: #4f46e5; }
+.demos-separate-donut-labels-slice-1 { stroke: #818cf8; }
+.demos-separate-donut-labels-slice-2 { stroke: #f59e0b; }
+.demos-separate-donut-labels-slice-3 { stroke: #fcd34d; }
+.demos-separate-donut-labels-slice-4 { stroke: #0d9488; }
+.demos-separate-donut-labels-slice-5 { stroke: #5eead4; }
+
+.demos-separate-donut-labels-leader { fill: none; stroke: #94a3b8; stroke-width: 1px; }
+
+.demos-separate-donut-labels-label {
+    fill: #1e293b;
+    font-size: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: start;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+.demos-separate-donut-labels-label.demos-separate-donut-labels-left { text-anchor: end; }
+
+.demos-separate-donut-labels-year {
+    fill: #1e293b;
+    font-size: 28px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+.demos-separate-donut-labels-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-separate-donut-labels-button:hover { fill: #f1f5f9; }
+
+.demos-separate-donut-labels-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-donut-labels-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+.demos-separate-donut-labels-row-title {
+    fill: #64748b;
+    font-size: 13px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+.demos-separate-donut-labels-button.demos-separate-donut-labels-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+.demos-separate-donut-labels-button-label.demos-separate-donut-labels-active { fill: #fff; }

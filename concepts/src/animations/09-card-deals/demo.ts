@@ -3,11 +3,10 @@
 
 // Demonstrates staggered animation of multiple independent objects.
 // Cards fly from a deck to a fanned hand one by one. Each card is a layer;
-// Animate.pin.eased moves and turns its anchor pin in one animation, with
-// setTimeout for the stagger. Clicking again collects them back.
+// Animate.pin.easedAll moves and turns all anchor pins as one animation,
+// with stagger for the delays. Clicking again collects them back.
 
-import {VisQuill, Animate, Pins, Svg, EasingFunctions} from "@visquill/visquill-gdk"
-import {Controls} from "@visquill/visquill-blueprints"
+import {VisQuill, Animate, Boxes, Pins, Svg, EasingFunctions, type RvgAnimation} from "@visquill/visquill-gdk"
 import './styles.css'
 
 // ─── Layout ───────────────────────────────────────────────────────────────
@@ -34,7 +33,6 @@ const DECK_PIN = Pins.withOrientation([DECK_X, DECK_Y], [1, 0])
 export function run(div: HTMLDivElement) {
     const rvg = VisQuill.create(div, "demos-")
     const canvas = rvg.layer("card-deal-")
-    const controls = rvg.layer("controls-")
 
     // ─── Deck shadow (static cards for depth illusion) ─────────────────
     for (let i = 3; i >= 1; i--) {
@@ -56,45 +54,46 @@ export function run(div: HTMLDivElement) {
     })
 
     // ─── Deal / Collect ────────────────────────────────────────────────
-    // Cards are created 0→6 so card 6 sits on top (SVG z-order).
-    // Deal top card first (index 6 down to 0) so the topmost card leaves first.
-    // Collect from the outside inward (index 0 and 6 first, 3 last).
+    // One easedAll call per click moves all cards; stagger starts them one
+    // after another, in the order of the array. A new click replaces the
+    // running animation (cancel also drops cards that have not started yet),
+    // and the cards turn around from where they are.
+    // Cards are created 0→6 so card 6 sits on top (SVG z-order): deal the
+    // top card first. Collect from the outside inward, the middle card last.
+
+    const dealOrder    = [6, 5, 4, 3, 2, 1, 0]
+    const collectOrder = [0, 6, 1, 5, 2, 4, 3]
 
     let dealt = false
+    let animation: RvgAnimation | null = null
 
     function deal() {
-        for (let i = CARD_COUNT - 1; i >= 0; i--) {
-            const delay = (CARD_COUNT - 1 - i) * 130
-            setTimeout(() => {
-                Animate.pin.eased(cards[i], fanPin(i), 520, {
-                    easing: EasingFunctions.easeOutCubic,
-                })
-            }, delay)
-        }
+        animation?.cancel()
+        animation = Animate.pin.easedAll(
+            dealOrder.map(i => cards[i]),
+            dealOrder.map(i => fanPin(i)),
+            520,
+            {stagger: 130, easing: EasingFunctions.easeOutCubic},
+        )
     }
 
     function collect() {
-        // Stagger from outside inward: abs distance from centre determines delay
-        const centre = (CARD_COUNT - 1) / 2
-        for (let i = 0; i < CARD_COUNT; i++) {
-            const delay = Math.round(Math.abs(i - centre)) * 80
-            setTimeout(() => {
-                Animate.pin.eased(cards[i], DECK_PIN, 420, {
-                    easing: EasingFunctions.easeInCubic,
-                })
-            }, delay)
-        }
+        animation?.cancel()
+        animation = Animate.pin.easedAll(
+            collectOrder.map(i => cards[i]),
+            collectOrder.map(() => DECK_PIN),
+            420,
+            {stagger: 50, easing: EasingFunctions.easeInCubic},
+        )
     }
 
-    // ─── Button ────────────────────────────────────────────────────────
-    const button = Controls.button(controls, {
-        bottomLeft: {x: 200, y: 430},
-        label:      {text: "Deal"},
-        width: 100, height: 24,
-    })
+    // ─── Button: a box with a label on it ──────────────────────────────
+    const button = canvas.visuals.box("button", [200, 406], [300, 430])
+    const label  = canvas.text.labelAt("Deal", Boxes.center(button), "button-label")
 
-    Svg.get(button.frame).addEventListener("click", () => {
+    Svg.get(button).addEventListener("click", () => {
         dealt ? collect() : deal()
         dealt = !dealt
+        label.value = dealt ? "Collect" : "Deal"
     })
 }

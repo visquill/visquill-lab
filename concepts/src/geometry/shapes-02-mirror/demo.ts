@@ -39,7 +39,6 @@ const axisP2Start: [number, number] = [530, 480]
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-shapes-mirror-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── Instruction label ────────────────────────────────────────────
     const instructions = canvas.text.label(

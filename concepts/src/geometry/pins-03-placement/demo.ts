@@ -25,7 +25,6 @@ const sliderY        = 80    // distance up from bottom
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-pins-placement-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── Instruction label ────────────────────────────────────────────
     const instructions = canvas.text.label(

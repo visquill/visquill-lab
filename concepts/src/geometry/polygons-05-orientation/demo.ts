@@ -34,7 +34,6 @@ const arrowLength = 50
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-polygon-vertex-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── Instruction label ─────────────────────────────────────────────
     const instructions = canvas.text.label(

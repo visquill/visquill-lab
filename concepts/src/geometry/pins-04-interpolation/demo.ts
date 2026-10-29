@@ -24,7 +24,6 @@ const sliderBottomY = 60
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-pins-interp-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── Instruction label ────────────────────────────────────────────
     const instructions = canvas.text.label(

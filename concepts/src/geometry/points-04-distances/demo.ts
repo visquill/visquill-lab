@@ -19,7 +19,6 @@ const seg2End:   [number, number] = [580, 230]
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-distance-types-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     const instructions = canvas.text.label(
         "Drag the blue point — watch how each distance changes",

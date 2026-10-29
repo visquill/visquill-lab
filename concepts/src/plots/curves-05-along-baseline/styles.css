@@ -1,9 +1,8 @@
 /* demos-curve-baseline-<class> */
 
-/* ── Prefix and suffix ──────────────────────────────────────────────────── */
+/* ── The whole route, dimmed ────────────────────────────────────────────── */
 
-.demos-curve-baseline-seg-prefix,
-.demos-curve-baseline-seg-suffix {
+.demos-curve-baseline-route {
     fill: none;
     stroke: #cbd5e1;
     stroke-width: 2.5px;
@@ -11,9 +10,9 @@
     stroke-linejoin: round;
 }
 
-/* ── Windowed slice ─────────────────────────────────────────────────────── */
+/* ── The stretch inside the window ──────────────────────────────────────── */
 
-.demos-curve-baseline-seg-slice {
+.demos-curve-baseline-stretch {
     fill: none;
     stroke: #6366f1;
     stroke-width: 3px;
@@ -77,6 +76,54 @@
     font-size: 12px;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+/* ── Side buttons ───────────────────────────────────────────────────────── */
+
+.demos-curve-baseline-row-title {
+    fill: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-curve-baseline-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-curve-baseline-button:hover { fill: #f1f5f9; }
+
+.demos-curve-baseline-button.demos-curve-baseline-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-curve-baseline-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-curve-baseline-button-label.demos-curve-baseline-active { fill: #fff; }
+
+.demos-curve-baseline-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
     pointer-events: none;
     user-select: none;
 }

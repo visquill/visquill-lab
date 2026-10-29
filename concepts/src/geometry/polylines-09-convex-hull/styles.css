@@ -1,9 +1,8 @@
 /* demos-hull-baseline-<class> */
 
-/* ── Prefix and suffix — dimmed portions outside the window ─────────────── */
+/* ── The whole route, dimmed ────────────────────────────────────────────── */
 
-.demos-hull-baseline-seg-prefix,
-.demos-hull-baseline-seg-suffix {
+.demos-hull-baseline-route {
     fill: none;
     stroke: #cbd5e1;
     stroke-width: 2.5px;
@@ -11,9 +10,9 @@
     stroke-linejoin: round;
 }
 
-/* ── Windowed slice ─────────────────────────────────────────────────────── */
+/* ── The stretch inside the window ──────────────────────────────────────── */
 
-.demos-hull-baseline-seg-slice {
+.demos-hull-baseline-stretch {
     fill: none;
     stroke: #6366f1;
     stroke-width: 3px;
@@ -40,15 +39,6 @@
 
 .demos-hull-baseline-window-handle:hover {
     opacity: 0.8;
-}
-
-/* ── Convex hull ────────────────────────────────────────────────────────── */
-
-.demos-hull-baseline-hull {
-    fill: #6366f110;
-    stroke: #6366f1;
-    stroke-width: 1px;
-    stroke-dasharray: 4, 3;
 }
 
 /* ── Baseline ───────────────────────────────────────────────────────────── */
@@ -97,6 +87,54 @@
     font-size: 12px;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+/* ── Side buttons ───────────────────────────────────────────────────────── */
+
+.demos-hull-baseline-row-title {
+    fill: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-hull-baseline-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-hull-baseline-button:hover { fill: #f1f5f9; }
+
+.demos-hull-baseline-button.demos-hull-baseline-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-hull-baseline-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-hull-baseline-button-label.demos-hull-baseline-active { fill: #fff; }
+
+.demos-hull-baseline-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
     pointer-events: none;
     user-select: none;
 }

@@ -50,7 +50,6 @@ export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-shapes-transform-")
     const canvas = rvg.canvas
     const content = canvas.layer()
-    content.handles.defaultZIndex = 1
 
 
     // ─── Instruction label ────────────────────────────────────────────

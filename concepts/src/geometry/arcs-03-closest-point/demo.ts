@@ -16,7 +16,6 @@ const baseRadius = 130
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-arcs-closest-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── Instruction label ────────────────────────────────────────────
     const instructions = canvas.text.label(

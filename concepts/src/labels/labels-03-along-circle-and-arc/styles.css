@@ -1,0 +1,43 @@
+/* demos-labels-along-circle-<class> */
+
+.demos-labels-along-circle-sector { fill: none; stroke-width: 36px; }
+.demos-labels-along-circle-sector.demos-labels-along-circle-tone-0 { stroke: #4f46e5; }
+.demos-labels-along-circle-sector.demos-labels-along-circle-tone-1 { stroke: #0ea5e9; }
+.demos-labels-along-circle-sector.demos-labels-along-circle-tone-2 { stroke: #f59e0b; }
+
+.demos-labels-along-circle-sector-label {
+    fill: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-labels-along-circle-title-circle { fill: none; stroke: #cbd5e1; stroke-width: 1px; stroke-dasharray: 4 4; }
+
+.demos-labels-along-circle-title {
+    fill: #1e293b;
+    font-size: 14px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-labels-along-circle-handle {
+    fill: #1e293b;
+    stroke: #fff;
+    stroke-width: 2px;
+    r: 9px;
+    cursor: grab;
+}
+
+.demos-labels-along-circle-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}

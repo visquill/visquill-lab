@@ -19,7 +19,6 @@ const sliderY    = 80
 export function run(div: HTMLDivElement) {
     const rvg    = VisQuill.create(div, "demos-attach-circle-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     const instructions = canvas.text.label(
         "Drag the handles to resize or move the circle",

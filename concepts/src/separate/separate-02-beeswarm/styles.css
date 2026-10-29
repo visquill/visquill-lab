@@ -1,0 +1,80 @@
+/* demos-separate-beeswarm-<class> */
+
+.demos-separate-beeswarm-axis { stroke: #64748b; stroke-width: 1.5px; }
+
+.demos-separate-beeswarm-end-label {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-beeswarm-dot-a { fill: #4f46e5; fill-opacity: 0.85; }
+.demos-separate-beeswarm-dot-b { fill: #f59e0b; fill-opacity: 0.9; }
+
+.demos-separate-beeswarm-handle {
+    fill: #fff;
+    stroke: #1e293b;
+    stroke-width: 2px;
+    r: 8px;
+    cursor: grab;
+}
+
+.demos-separate-beeswarm-instructions {
+    fill: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-beeswarm-row-title {
+    fill: #64748b;
+    font-size: 13px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-beeswarm-button {
+    fill: #fff;
+    stroke: #cbd5e1;
+    stroke-width: 1px;
+    rx: 4px;
+    cursor: pointer;
+}
+
+.demos-separate-beeswarm-button:hover { fill: #f1f5f9; }
+
+.demos-separate-beeswarm-button.demos-separate-beeswarm-active {
+    fill: #1e293b;
+    stroke: #1e293b;
+}
+
+.demos-separate-beeswarm-button-label {
+    fill: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.demos-separate-beeswarm-button-label.demos-separate-beeswarm-active { fill: #fff; }
+
+.demos-separate-beeswarm-note {
+    fill: #64748b;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}

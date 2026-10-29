@@ -9,8 +9,8 @@
 
 /* ── Route ──────────────────────────────────────────────────────────────── */
 
-.maps-focused-route-seg-prefix,
-.maps-focused-route-seg-suffix {
+/* The whole route, dimmed */
+.maps-focused-route-line {
     fill: none;
     stroke: #94a3b8;
     stroke-width: 2px;
@@ -18,18 +18,13 @@
     stroke-linejoin: round;
 }
 
-.maps-focused-route-seg-slice {
+/* The visible stretch */
+.maps-focused-route-stretch {
     fill: none;
     stroke: #3b82f6;
     stroke-width: 3px;
     stroke-linecap: round;
     stroke-linejoin: round;
-}
-
-/* The source polyline — never rendered directly */
-.maps-focused-route-line {
-    fill: none;
-    stroke: none;
 }
 
 /* ── Baseline ───────────────────────────────────────────────────────────── */

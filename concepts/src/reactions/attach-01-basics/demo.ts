@@ -28,7 +28,6 @@ const rectangleDistance = 50
 export function run(div: HTMLDivElement) {
     const rvg = VisQuill.create(div, "demos-attach-basics-")
     const canvas = rvg.canvas
-    canvas.handles.defaultZIndex = 1
 
     // ─── Segment & endpoint handles ───────────────────────────────────────
     // The handles are the source of truth for position.  The segment's
